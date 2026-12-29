@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://rapharossepro.github.io/meu_portifolio/jogo.html">
   <meta property="og:image" content="https://rapharossepro.github.io/meu_portifolio/img/perfil.webp">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -40,7 +40,9 @@
     <div class="capa" id="inicio"><div class="largura">
       <h1 tabindex="-1">Menu de missões</h1>
       <p class="resumo" id="inicio-texto">Cada fase é uma parte da minha carreira. Escolha por onde começar, decole, vença o chefe e abra a história completa.</p>
+      <p class="resumo" id="progresso" hidden></p>
       <ol class="missoes" id="missoes"></ol>
+      <p class="sem-tempo">Não tem tempo de jogar? <a href="recrutador.html">Abra o modo recrutador</a></p>
       <div class="acoes"><button class="botao" id="ver-trofeu" type="button" hidden>Ver o troféu</button></div>
     </div></div>
     <div class="capa" id="preparo" hidden><div class="largura">
@@ -53,7 +55,7 @@
       <div class="acoes"><button class="botao" id="ir-trofeu" type="button" hidden>Ver o troféu</button><button class="botao ir-menu" type="button">Menu de missões</button><button class="secundario" id="repetir" type="button">Jogar esta fase de novo</button></div>
     </div></div>
     <div class="capa" id="descanso" hidden><div class="largura">
-      <h2 tabindex="-1">Jogo pausado</h2><div class="acoes"><button class="botao" id="voltar" type="button">Continuar</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
+      <h2 tabindex="-1">Jogo pausado</h2><div class="acoes"><button class="botao" id="voltar" type="button">Continuar</button><button class="secundario ir-menu" type="button">Menu de missões</button><a class="secundario" href="recrutador.html">Modo recrutador</a></div>
     </div></div>
     <div class="capa" id="derrota" hidden><div class="largura">
       <h2 tabindex="-1">O avião caiu</h2><p class="resumo" id="derrota-texto"></p>
@@ -86,6 +88,6 @@
     </div>
   </footer>
   <script src="js/vendor/three.min.js?v=2"></script>
-  <script src="js/missao.js?v=5"></script>
+  <script src="js/missao.js?v=6"></script>
 </body>
 </html>

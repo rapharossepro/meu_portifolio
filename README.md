@@ -10,6 +10,7 @@ Site pessoal com minha trajetória, meus projetos e formas de contato.
 - `sobre.html`: trajetória
 - `projetos.html`: projetos
 - `jogo.html`: missão 3D com menu de 5 fases; cada uma abre uma parte da história ao ser vencida
+- `recrutador.html`: currículo de uma página para quem não quer jogar, com PDF em `curriculo-raphael-del-rosse.pdf` (ao mudar a página, imprima em A4 e troque o PDF)
 - `contato.html`: mensagem por e-mail e outros canais
 
 ## Como foi feito

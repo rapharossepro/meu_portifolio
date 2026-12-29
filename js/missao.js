@@ -374,7 +374,8 @@
       const li = criar('li'), b = criar('button', '', feitas.has(n) ? 'feita' : ''); b.type = 'button'; b.onclick = () => preparar(n);
       b.append(criar('strong', `${n + 1}. ${f.nome}`), criar('span', feitas.has(n) ? 'Vencida, história aberta' : `Chefe: ${f.chefe}`)); li.append(b); return li;
     }));
-    $('#ver-trofeu').hidden = !completo();
+    $('#ver-trofeu').hidden = !completo(); $('#progresso').hidden = !feitas.size;
+    $('#progresso').textContent = completo() ? 'Todas as histórias abertas.' : `Histórias abertas: ${feitas.size} de ${FASES.length}.`;
   }
   function abrirMenu() {
     limpar(); estado = 'inicio'; fase = 0; trofeu.visible = false; montarCenario(0); montarMenu(); vestir('rmax');
@@ -408,6 +409,7 @@
   function comecarFase(n) {
     limpar(); fase = n; vestir(escolhido()); t = 0; nasce = 1.2; recarga = missil = 0; invulneravel = 1.5; carga = 0; vidas = VIDAS; pontos = 0;
     recolhidas = aparicoes = 0; trofeu.visible = false; destino = null; aviao.visible = true; aviao.position.set(0, 0, fundo - 1); montarCenario(n); estado = 'jogo'; mostrar(null); placar();
+    $('#achou').textContent = matchMedia('(pointer: coarse)').matches ? 'Arraste o dedo para voar e atirar' : 'Setas ou mouse para voar, espaço ou clique para atirar'; $('#achou').hidden = false; tempoAviso = 4.5;
   }
   function concluir() { limpar(); feitas.add(fase); guardar(); contarHistoria(true); }
   function pausar() { if (estado === 'jogo') { estado = 'pausa'; mostrar('#descanso'); } }
