@@ -18,6 +18,7 @@
         ['8 alunos aprovados', 'É o resultado da mentoria na certificação da AWS.']] },
     { nome: 'DevOps', texto: 'Programar, automatizar e colocar para rodar: é aqui que meus projetos em Python entram.', chefe: 'Deploy de sexta-feira', modelo: 3, vida: 260,
       arma: 'Tiro em leque', aviao: 'r16', ceu: '#c98a6a', chao: '#4a4d52', cenario: 'porto', historia: [
+        ['Bootcamp de DevOps', 'Aprendi a usar Docker, Terraform e Ansible.'],
         ['Bolsa Futuro Digital, Softex Pernambuco', 'Formação em desenvolvimento backend com Python, em 2025.'],
         ['Automação de dados financeiros', 'Projeto em Python que coleta dados de ações e gera relatórios com gráficos e exportação para Excel.', 'https://github.com/rapharossepro/finance_data_automation', 'Ver o código no GitHub'],
         ['SIDIAX', 'Sistema em desenvolvimento, com Python, inteligência artificial e AWS, para ajudar na busca de pessoas desaparecidas.', 'projetos.html', 'Ver nos projetos']] },
