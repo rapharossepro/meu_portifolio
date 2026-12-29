@@ -161,3 +161,17 @@ p { max-width: 62ch; }
 @media (max-width: 800px) { .missao canvas { height: max(500px, 100dvh - 125px); } .placar { top: .6rem; left: .6rem; right: .6rem; gap: .5rem; font-size: 1rem; } .missao button.op { padding: .45rem .6rem; font-size: .95rem; }
   .chefe { top: auto; bottom: 1rem; left: .6rem; translate: none; width: calc(100% - 11.5rem); font-size: 1rem; } #firewall { right: .6rem; bottom: 1.25rem; }
   .missao #vitoria { align-items: flex-end; padding-bottom: 1.25rem; background: linear-gradient(0deg, rgb(11 18 38 / .95) 42%, transparent 54%); } }
+
+/* Menu de missões e histórias */
+.missao .capa { overflow-y: auto; }
+.missao .capa > .largura { margin-block: auto; padding-block: 1.25rem; }
+.missoes { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem; }
+.missoes button { width: 100%; height: 100%; text-align: left; font: inherit; line-height: 1.35; color: var(--texto); background: var(--fundo); border: 1px solid #7487ad; padding: .8rem 1rem; cursor: pointer; }
+.missoes button:hover { border-color: var(--texto); background: var(--painel); }
+.missoes button.feita { border-color: var(--destaque); }
+.missoes strong { display: block; font-size: 1.2rem; }
+.missoes span { color: var(--suave); font-size: 1rem; }
+.capitulos { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem 2.5rem; }
+.capitulos p { color: var(--suave); margin-top: .35rem; }
+@media (max-width: 800px) { .missoes { grid-template-columns: 1fr; gap: .5rem; margin-top: 1.25rem; } .missoes button { padding: .55rem .9rem; } }
+@media (max-width: 800px) { .missao #vitoria > .largura { margin-bottom: 0; } }

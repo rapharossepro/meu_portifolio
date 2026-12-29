@@ -4,28 +4,41 @@
   const palco = $('#missao'), tela = palco.querySelector('canvas');
   const T = THREE;
 
-  // Textos, cores e dificuldade: mude aqui
+  // Textos, cores e dificuldade: mude aqui. "historia" é o que abre por completo quando a fase é vencida
   const FASES = [
-    { nome: 'Eletrônica', texto: 'Onde tudo começou: um PlayStation quebrado e um ferro de solda.', chefe: 'Curto-circuito', vida: 45,
-      poder: 'Tiro duplo', efeito: 'Seu avião agora dispara dois tiros de cada vez.', ceu: '#0c2a2a', chao: '#11493d', cenario: 'placa' },
-    { nome: 'Redes e suporte', texto: 'Computadores, redes e suporte na Secretaria de Educação de Maricá.', chefe: 'Rede fora do ar', vida: 95,
-      poder: 'Tiro em leque', efeito: 'Dois tiros extras abrem para os lados.', ceu: '#131d33', chao: '#1a2638', cenario: 'cidade' },
-    { nome: 'Nuvem', texto: 'Certificação AWS e uma mentoria com 8 alunos aprovados.', chefe: 'Servidor sobrecarregado', vida: 140,
-      poder: 'Mísseis teleguiados', efeito: 'Eles saem sozinhos e perseguem o alvo mais próximo.', ceu: '#6e9cc0', chao: '#4d80a8', cenario: 'nuvens' },
-    { nome: 'Aeronáutica', texto: 'Hoje: projetista trainee de sistemas aeronáuticos na DESAER.', chefe: 'Tempestade perfeita', vida: 185,
-      poder: 'Firewall', efeito: 'Uma onda que limpa a tela. Aperte X ou toque no botão quando estiver pronto.', ceu: '#c9705a', chao: '#1d4f66', cenario: 'ilhas' },
-    { nome: 'Cibersegurança', texto: 'O próximo destino, junto com DevSecOps e infraestrutura.', chefe: 'Ransomware', vida: 270,
-      ceu: '#0b0f1f', chao: '#101630', cenario: 'cofre' },
+    { nome: 'Infraestrutura', texto: 'Aos 14 anos, meu PlayStation quebrou. Achei um ferro de solda nas coisas do meu avô e resolvi consertar sozinho.', chefe: 'Curto-circuito', modelo: 0, vida: 45,
+      arma: 'Tiro simples', ceu: '#0c2a2a', chao: '#11493d', cenario: 'placa', historia: [
+        ['Onde tudo começou', 'Consertei meu PlayStation com um ferro de solda. Desde então, quero entender como as coisas funcionam por dentro.'],
+        ['Engenharia de Telecomunicações, CEFET-RJ', 'Em 2013, aprendi na prática sobre componentes eletrônicos e hardware. Não concluí o curso, mas essa base me acompanha até hoje.'],
+        ['Eletrônica, FAETEC Henrique Lage', 'De 2017 a 2018, ampliei a formação para programação, redes, controle e automação.']] },
+    { nome: 'AWS', texto: 'Em 2025, entrei na Escola da Nuvem para estudar computação em nuvem. Saí certificado e voltei para ensinar.', chefe: 'Servidor sobrecarregado', modelo: 2, vida: 95,
+      arma: 'Tiro duplo', ceu: '#6e9cc0', chao: '#4d80a8', cenario: 'nuvens', historia: [
+        ['AWS Certified Cloud Practitioner', 'Estudei computação em nuvem na Escola da Nuvem e conquistei a certificação em 2025.'],
+        ['Mentor voluntário', 'Voltei para acompanhar 3 turmas em conceitos de nuvem, laboratórios práticos e simulados para a prova oficial.'],
+        ['8 alunos aprovados', 'É o resultado da mentoria na certificação da AWS.']] },
+    { nome: 'DevOps', texto: 'Programar, automatizar e colocar para rodar: é aqui que meus projetos em Python entram.', chefe: 'Deploy de sexta-feira', modelo: 3, vida: 140,
+      arma: 'Tiro em leque', ceu: '#c9705a', chao: '#1d4f66', cenario: 'ilhas', historia: [
+        ['Bolsa Futuro Digital, Softex Pernambuco', 'Formação em desenvolvimento backend com Python, em 2025.'],
+        ['Automação de dados financeiros', 'Projeto em Python que coleta dados de ações e gera relatórios com gráficos e exportação para Excel.', 'https://github.com/rapharossepro/finance_data_automation', 'Ver o código no GitHub'],
+        ['SIDIAX', 'Sistema em desenvolvimento, com Python, inteligência artificial e AWS, para ajudar na busca de pessoas desaparecidas.', 'projetos.html', 'Ver nos projetos']] },
+    { nome: 'Redes', texto: 'Durante a FAETEC, fui trabalhar na TI da Secretaria de Educação de Maricá.', chefe: 'Rede fora do ar', modelo: 1, vida: 185,
+      arma: 'Mísseis teleguiados', ceu: '#131d33', chao: '#1a2638', cenario: 'cidade', historia: [
+        ['TI da Secretaria de Educação de Maricá', 'Cuidei de computadores, redes e impressoras.'],
+        ['Suporte de primeiro e segundo nível', 'Atendimento a quem dependia desses equipamentos no dia a dia.']] },
+    { nome: 'Cibersegurança', texto: 'O próximo destino, junto com DevSecOps. Já montei hardware, cuidei de redes e estudei nuvem.', chefe: 'Ransomware', modelo: 4, vida: 270,
+      arma: 'Firewall: aperte X ou toque no botão quando carregar', ceu: '#0b0f1f', chao: '#101630', cenario: 'cofre', historia: [
+        ['Hoje', 'Sou projetista trainee de sistemas aeronáuticos na DESAER e diretor de processos da MCM Techno, cooperativa que fundei.'],
+        ['Para onde vou', 'Estou direcionando minha carreira para cibersegurança e DevSecOps, com interesse especial em infraestrutura. Agora quero aprender a proteger tudo o que já montei.', 'contato.html', 'Falar comigo']] },
   ];
   // Três peças por fase, na ordem em que aparecem. Juntas, formam o troféu
-  const PECAS = ['Fuselagem', 'Radome', 'Cabine', 'Carenagem asa-fuselagem (WFF)', 'Asa esquerda', 'Asa direita', 'Aileron esquerdo', 'Aileron direito', 'Flapes',
-    'Motor esquerdo', 'Motor direito', 'Hélices', 'Trem de pouso esquerdo', 'Trem de pouso direito', 'Cauda'];
+  const PECAS = ['Fuselagem', 'Bico', 'Cabine', 'Entradas de ar', 'Asa esquerda', 'Asa direita', 'Canard esquerdo', 'Canard direito', 'Elevons',
+    'Motor esquerdo', 'Motor direito', 'Bocais de escape', 'Míssil esquerdo', 'Míssil direito', 'Derivas'];
   const POR_FASE = 3;
   const DURACAO = 24, VIDAS = 5, CARGA = 12;
 
   let desenhista;
   try { desenhista = new T.WebGLRenderer({ canvas: tela, antialias: true }); }
-  catch { $('#inicio-texto').textContent = 'Este navegador não conseguiu abrir gráficos 3D. Tente em outro navegador ou jogue o voo da página inicial.'; $('#comecar').hidden = true; return; }
+  catch { $('#inicio-texto').textContent = 'Este navegador não conseguiu abrir gráficos 3D. Tente em outro navegador ou jogue o voo da página inicial.'; $('#missoes').hidden = true; return; }
 
   const cena = new T.Scene(); cena.fog = new T.Fog('#000', 38, 95); cena.background = new T.Color('#000');
   const camera = new T.PerspectiveCamera(50, 1, .1, 200);
@@ -39,27 +52,35 @@
   const geo = (tipo, ...n) => geos[tipo + n] ??= new T[tipo + 'Geometry'](...n);
   function peca(pai, g, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) { const p = new T.Mesh(g, m); p.position.set(x, y, z); p.rotation.set(rx, ry, rz); pai.add(p); return p; }
 
-  // O avião é montado com as mesmas peças que o jogador recolhe
+  // Chapa fina de 4 cantos [x, z] vistos de cima (frente dentro, frente fora, trás fora, trás dentro), com o nariz para -z
+  function chapa(nome, esp, cantos) {
+    if (geos[nome]) return geos[nome];
+    const c = cantos[0][0] > cantos[2][0] ? [cantos[1], cantos[0], cantos[3], cantos[2]] : cantos, g = new T.BoxGeometry(1, esp, 1), v = g.attributes.position;
+    for (let i = 0; i < v.count; i++) { const [x, z] = c[v.getZ(i) < 0 ? (v.getX(i) < 0 ? 0 : 1) : (v.getX(i) < 0 ? 3 : 2)]; v.setX(i, x); v.setZ(i, z); }
+    g.computeVertexNormals(); g.computeBoundingSphere(); return geos[nome] = g;
+  }
+  // R-Max: caça de desenho próprio, montado com as mesmas peças que o jogador recolhe
   function criarParte(n, ouro) {
     const g = new T.Group(), m = (cor) => mat(ouro || cor), l = [4, 6, 9, 12].includes(n) ? -1 : 1;
-    const asa = (lado, w, d, x, z, cor) => peca(g, geo('Box', w, .1, d), m(cor), lado * x, -.12 + (x - 1.5) * .07, z, 0, lado * -.16, lado * .07);
-    if (n === 0) { peca(g, geo('Cylinder', .42, .42, 2.2, 10), m('#eef3f6'), 0, 0, 0, Math.PI / 2); peca(g, geo('Cone', .42, 1.5, 10), m('#eef3f6'), 0, 0, 1.85, Math.PI / 2); }
-    if (n === 1) peca(g, geo('Cone', .42, .9, 10), m('#eef3f6'), 0, 0, -1.55, -Math.PI / 2);
-    if (n === 2) peca(g, geo('Sphere', .33, 10, 8), mat('#1d3346'), 0, .27, -.85);
-    if (n === 3) peca(g, geo('Box', 1, .3, 1.1), m('#a31d1d'), 0, -.24, .1);
-    if (n === 4 || n === 5) asa(l, 2.6, .55, 1.5, 0, '#cf2626');
-    if (n === 6 || n === 7) asa(l, 1, .18, 2.3, .52, '#eef3f6');
-    if (n === 8) for (const k of [-1, 1]) asa(k, 1.1, .18, 1.1, .33, '#a31d1d');
-    if (n === 9 || n === 10) peca(g, geo('Cylinder', .2, .24, 1.1, 8), m('#1d3346'), l * 1.25, -.08, -.35, Math.PI / 2);
-    if (n === 11) for (const k of [-1, 1]) peca(g, geo('Box', 1.15, .09, .05), m('#afbeca'), k * 1.25, -.08, -.95).name = 'helice';
-    if (n === 12 || n === 13) { peca(g, geo('Box', .08, .5, .08), m('#afbeca'), l * .55, -.55, .2, 0, 0, l * .2); peca(g, geo('Cylinder', .2, .2, .14, 10), m('#1a2a38'), l * .62, -.82, .2, 0, 0, Math.PI / 2); }
-    if (n === 14) for (const k of [-1, 1]) peca(g, geo('Box', 1.1, .08, .5), m('#cf2626'), k * .5, .38, 2.2, 0, 0, k * .7);
+    const CASCO = '#c3ced8', ESCURO = '#56697b', DETALHE = '#cf2626';
+    const lado = (k, nome, esp, pontos) => chapa(nome + k, esp, pontos.map(([x, z]) => [x * k, z]));
+    if (n === 0) { peca(g, geo('Cylinder', .36, .5, 2.6, 8), m(CASCO), 0, 0, .25, -Math.PI / 2).scale.z = .75; peca(g, geo('Box', .16, .16, 1.9), m(DETALHE), 0, .36, .65); }
+    if (n === 1) { peca(g, geo('Cone', .36, 1.5, 8), m(CASCO), 0, 0, -1.8, -Math.PI / 2).scale.z = .75; peca(g, geo('Cylinder', .025, .025, .5, 5), m(ESCURO), 0, 0, -2.75, Math.PI / 2); }
+    if (n === 2) peca(g, geo('Sphere', .26, 10, 8), mat('#e0a93a'), 0, .26, -.75).scale.set(.9, .9, 2.2);
+    if (n === 3) for (const k of [-1, 1]) peca(g, geo('Box', .36, .42, 1.3), m(ESCURO), k * .5, -.06, 0, 0, k * -.08);
+    if (n === 4 || n === 5) { peca(g, lado(l, 'asa', .1, [[.4, -.55], [2.35, 1.15], [2.35, 1.5], [.4, 1.5]]), m(CASCO), 0, .02, 0); peca(g, lado(l, 'ponta', .12, [[1.95, .8], [2.35, 1.15], [2.35, 1.5], [1.95, 1.5]]), m(DETALHE), 0, .03, 0); }
+    if (n === 6 || n === 7) peca(g, lado(l, 'canard', .07, [[.3, -1.25], [1.15, -.72], [1.15, -.52], [.3, -.65]]), m(DETALHE), 0, .14, 0);
+    if (n === 8) for (const k of [-1, 1]) peca(g, geo('Box', 1.35, .08, .26), m(ESCURO), k * 1.2, -.03, 1.65);
+    if (n === 9 || n === 10) peca(g, geo('Cylinder', .27, .3, 1.5, 8), m(ESCURO), l * .32, -.04, 1.35, -Math.PI / 2);
+    if (n === 11) for (const k of [-1, 1]) { peca(g, geo('Cylinder', .28, .2, .35, 8), m('#2b3742'), k * .32, -.04, 2.25, -Math.PI / 2); if (!ouro) peca(g, geo('Cone', .17, 1, 8), mat('#ffb347', 1), k * .32, -.04, 2.9, Math.PI / 2).name = 'chama'; }
+    if (n === 12 || n === 13) { peca(g, geo('Cylinder', .07, .07, 1.1, 6), m('#eef3f6'), l * 1.45, -.24, .6, Math.PI / 2); peca(g, geo('Cone', .07, .25, 6), m(DETALHE), l * 1.45, -.24, -.07, -Math.PI / 2); peca(g, geo('Box', .34, .03, .2), m(ESCURO), l * 1.45, -.24, 1.05); }
+    if (n === 14) for (const k of [-1, 1]) peca(g, chapa('deriva', .07, [[0, 0], [.95, .75], [.95, 1.1], [0, 1.05]]), m(DETALHE), k * .5, .1, .9, 0, 0, k > 0 ? 1.2 : Math.PI - 1.2);
     return g;
   }
   // Centro de cada peça, para ela girar no meio do anel
-  const CENTRO = [[0, .7], [0, -1.55], [0, -.85], [0, .1], [-1.5, 0], [1.5, 0], [-2.3, .5], [2.3, .5], [0, .3], [-1.25, -.35], [1.25, -.35], [0, -.95], [-.6, .2], [.6, .2], [0, 2.2]];
+  const CENTRO = [[0, .3], [0, -1.9], [0, -.75], [0, 0], [-1.3, .7], [1.3, .7], [-.7, -.85], [.7, -.85], [0, 1.65], [-.32, 1.35], [.32, 1.35], [0, 2.3], [-1.45, .5], [1.45, .5], [0, 1.45]];
   function criarAviao(ouro) { const a = new T.Group(); PECAS.forEach((_, n) => a.add(criarParte(n, ouro))); return a; }
-  const girarHelices = (a, v) => a.children[11].children.forEach((h) => { if (h.name === 'helice') h.rotation.z += v; });
+  const piscarChamas = (a) => a.children[11].children.forEach((c) => { if (c.name === 'chama') c.scale.y = .7 + Math.random() * .6; });
   function criarInimigo(tipo) {
     const g = new T.Group();
     if (tipo === 'bug') {
@@ -75,7 +96,8 @@
     }
     return g;
   }
-  function criarChefe(n) {
+  function criarChefe(fase) {
+    const n = FASES[fase].modelo;
     const g = new T.Group(), L = mat('#ffd15c', 1), E = mat('#1a2a38');
     if (n === 0) { peca(g, geo('Box', 5, 1, 3.4), E); for (let i = -2; i <= 2; i++) for (const z of [-2, 2]) peca(g, geo('Box', .3, .3, .8), mat('#d9b25a'), i, -.2, z); peca(g, geo('Octahedron', 1), L, 0, 1.1, 0).name = 'gira'; }
     if (n === 1) { peca(g, geo('Box', 4.6, .9, 2.4), mat('#35506a')); for (const x of [-1.8, 0, 1.8]) peca(g, geo('Cylinder', .1, .1, 2.6, 6), mat('#afbeca'), x, 1.5, -.8); peca(g, geo('Torus', 2.6, .14, 6, 24), mat('#ff8479', 1), 0, .2, 0, Math.PI / 2).name = 'gira'; for (let i = -3; i <= 3; i++) peca(g, geo('Box', .3, .2, .1), i % 2 ? L : mat('#ff8479', 1), i * .55, 0, 1.22); }
@@ -117,7 +139,7 @@
   const trofeu = new T.Group(), miniatura = criarAviao('#e9b949'); trofeu.visible = false; cena.add(trofeu); trofeu.add(miniatura);
   peca(trofeu, geo('Cylinder', .1, .1, 1.5, 8), mat('#e9b949'), 0, -1, 0); peca(trofeu, geo('Cylinder', 1, 1.3, .7, 8), mat('#5a3422'), 0, -2, 0); peca(trofeu, geo('Box', 1, .3, .1), mat('#e9b949'), 0, -2, 1.16);
   let item = null, recolhidas = 0, aparicoes = 0, montagem = 0, tempoAviso = 0;
-  let estado = 'inicio', fase = 0, vidas, pontos = 0, pontosFase = 0, t, nasce, recarga, missil, invulneravel, carga, chefe, limite = 9, fundo = 3, tempoOnda = 0;
+  let estado = 'inicio', fase = 0, vidas, pontos = 0, t, nasce, recarga, missil, invulneravel, carga, chefe, limite = 9, fundo = 3, tempoOnda = 0;
   let inimigos = [], tiros = [], tirosInimigos = [], cacos = [], teclas = {}, destino = null, atirando = false;
   const tirar = (lista, i) => { cena.remove(lista[i].m); lista.splice(i, 1); };
   const limpar = () => { for (const l of [inimigos, tiros, tirosInimigos, cacos]) while (l.length) tirar(l, 0); if (chefe) cena.remove(chefe.m); chefe = null; if (item) cena.remove(item); item = null; };
@@ -133,7 +155,7 @@
 
   function placar() {
     $('#fase').textContent = `Fase ${fase + 1}: ${FASES[fase].nome}`;
-    $('#dados').textContent = `Vidas: ${vidas}\nPeças: ${fase * POR_FASE + recolhidas} de ${PECAS.length}\nPontos: ${pontos}`;
+    $('#dados').textContent = `Vidas: ${vidas}\nPeças: ${recolhidas} de ${POR_FASE}\nPontos: ${pontos}`;
     const b = $('#firewall'); b.hidden = fase < 4; b.disabled = carga < CARGA;
     b.textContent = carga < CARGA ? `Firewall ${Math.round(carga / CARGA * 100)}%` : 'Usar firewall (X)';
   }
@@ -146,7 +168,7 @@
   function dano() {
     if (invulneravel > 0) return;
     vidas--; invulneravel = 1.8; explodir(aviao.position, '#ff8479', 12); bip(220, 50, .4, .1, 'sawtooth'); placar();
-    if (vidas <= 0) { estado = 'perdeu'; mostrar('#derrota'); }
+    if (vidas <= 0) { estado = 'perdeu'; $('#derrota-texto').textContent = `Você caiu na fase ${FASES[fase].nome} com ${pontos} pontos. As fases já vencidas continuam abertas.`; mostrar('#derrota'); }
   }
   function abater(i) {
     const e = inimigos[i]; explodir(e.m.position, '#ffd15c'); bip(320, 70, .16); pontos += e.pontos; if (fase >= 4) carga = Math.min(CARGA, carga + 1); tirar(inimigos, i); placar();
@@ -179,7 +201,7 @@
     p.x = Math.max(-limite, Math.min(limite, p.x + vx * dt)); p.z = Math.max(-9, Math.min(fundo, p.z + vz * dt));
     aviao.rotation.z += (-vx * .045 - aviao.rotation.z) * Math.min(1, dt * 9);
     aviao.visible = invulneravel <= 0 || Math.floor(invulneravel * 12) % 2 === 0;
-    girarHelices(aviao, dt * 38);
+    piscarChamas(aviao);
     if ((atirando || teclas.tiro) && recarga <= 0) {
       recarga = .15; bip(900, 420, .06, .018);
       if (fase >= 1) { atirar(p.x - .45, 0); atirar(p.x + .45, 0); } else atirar(p.x, 0);
@@ -220,7 +242,7 @@
     }
     // Peças do troféu: se alguma escapar, o chefe da fase solta
     if (!item && aparicoes < POR_FASE && t > 4 + aparicoes * 6.5) {
-      const n = fase * POR_FASE + aparicoes++; item = new T.Group(); const eixo = new T.Group(), parte = criarParte(n, '#e9b949'), pequena = [2, 6, 7, 9, 10, 12, 13].includes(n); parte.position.set(-CENTRO[n][0], n === 12 || n === 13 ? .6 : 0, -CENTRO[n][1]); eixo.add(parte); eixo.scale.setScalar(pequena ? 1.8 : 1.2); item.add(eixo); item.nome = PECAS[n];
+      const n = fase * POR_FASE + aparicoes++; item = new T.Group(); const eixo = new T.Group(), parte = criarParte(n, '#e9b949'), pequena = [2, 6, 7, 9, 10, 11, 12, 13].includes(n); parte.position.set(-CENTRO[n][0], n === 12 || n === 13 ? .24 : 0, -CENTRO[n][1]); eixo.add(parte); eixo.scale.setScalar(pequena ? 1.8 : 1.2); item.add(eixo); item.nome = PECAS[n];
       peca(item, geo('Torus', 1.9, .1, 6, 24), mat('#fff0b8', 1), 0, 0, 0, Math.PI / 2);
       item.position.set((Math.random() * 1.4 - .7) * limite, 0, -45); cena.add(item);
     }
@@ -251,32 +273,61 @@
     for (let i = cacos.length; i--;) { const k = cacos[i]; k.t -= dt; k.m.position.x += k.v[0] * dt; k.m.position.y += k.v[1] * dt; k.m.position.z += k.v[2] * dt; k.m.rotation.x += dt * 9; k.m.scale.setScalar(Math.max(.01, k.t / .6)); if (k.t <= 0) tirar(cacos, i); }
     if (tempoOnda > 0) { tempoOnda -= dt; onda.scale.setScalar(1 + (.7 - tempoOnda) * 60); if (tempoOnda <= 0) onda.visible = false; }
     if (trofeu.visible) {
-      montagem += dt; trofeu.rotation.y += dt * .6; girarHelices(miniatura, dt * 5);
+      montagem += dt; trofeu.rotation.y += dt * .6;
       miniatura.children.forEach((g, n) => { const k = Math.min(1, Math.max(0, (montagem - .3 - n * .28) / .7)), f = (1 - k) ** 3; g.position.set(CENTRO[n][0] * 3 * f, 5 * f, CENTRO[n][1] * 2 * f); g.visible = k > 0; });
     }
     camera.position.x += (aviao.position.x * .18 - camera.position.x) * Math.min(1, dt * 4);
   }
 
   // Telas e fluxo
-  const TELAS = ['#inicio', '#poder', '#derrota', '#vitoria', '#descanso'];
+  const TELAS = ['#inicio', '#preparo', '#historia', '#derrota', '#vitoria', '#descanso'];
   function mostrar(id) {
     TELAS.forEach((x) => { $(x).hidden = x !== id; }); palco.classList.toggle('voando', !id);
-    $('#placar').hidden = !!id; if (id) { teclas = {}; atirando = false; $('#chefe').hidden = $('#achou').hidden = true; $('#firewall').hidden = true; if (id === '#derrota') $('#derrota-texto').textContent = `Você chegou à fase ${fase + 1} com ${pontos} pontos. Seus poderes e as peças das fases vencidas continuam com você.`; $(id).querySelector('h1, h2').focus({ preventScroll: true }); }
+    $('#placar').hidden = !!id;
+    if (id) { teclas = {}; atirando = false; $('#chefe').hidden = $('#achou').hidden = true; $('#firewall').hidden = true; $(id).scrollTop = 0; $(id).querySelector('h1, h2').focus({ preventScroll: true }); }
     else { tela.focus({ preventScroll: true }); $('#chefe').hidden = !chefe; }
   }
-  function guardar(n) { try { localStorage.setItem('missao-fase', n); } catch { /* sem armazenamento: segue o jogo */ } }
-  function comecarFase(n, novasVidas) {
-    limpar(); fase = n; t = 0; nasce = 1.2; recarga = missil = 0; invulneravel = 1.5; carga = 0; if (novasVidas) vidas = novasVidas;
-    pontosFase = pontos; recolhidas = aparicoes = 0; trofeu.visible = false; destino = null; aviao.visible = true; aviao.position.set(0, 0, fundo - 1); montarCenario(n); estado = 'jogo'; mostrar(null); placar();
+  // Fases vencidas ficam guardadas no navegador de quem joga
+  const feitas = new Set();
+  try { for (const n of JSON.parse(localStorage.getItem('missao-feitas')) || []) if (FASES[n]) feitas.add(n); } catch { /* começa do zero */ }
+  function guardar() { try { localStorage.setItem('missao-feitas', JSON.stringify([...feitas])); } catch { /* sem armazenamento: segue o jogo */ } }
+  const completo = () => feitas.size === FASES.length;
+  function criar(tag, texto, classe) { const e = document.createElement(tag); if (texto) e.textContent = texto; if (classe) e.className = classe; return e; }
+
+  function montarMenu() {
+    $('#missoes').replaceChildren(...FASES.map((f, n) => {
+      const li = criar('li'), b = criar('button', '', feitas.has(n) ? 'feita' : ''); b.type = 'button'; b.onclick = () => preparar(n);
+      b.append(criar('strong', `${n + 1}. ${f.nome}`), criar('span', feitas.has(n) ? 'Vencida, história aberta' : `Chefe: ${f.chefe}`)); li.append(b); return li;
+    }));
+    $('#ver-trofeu').hidden = !completo();
   }
-  function concluir() {
-    while (inimigos.length) tirar(inimigos, 0); while (tirosInimigos.length) tirar(tirosInimigos, 0);
-    const escaparam = POR_FASE - recolhidas; recolhidas = POR_FASE; if (item) cena.remove(item); item = null;
-    if (fase === FASES.length - 1) { limpar(); aviao.visible = false; trofeu.visible = true; montagem = 0; cenario.forEach((o) => cena.remove(o)); cenario = []; estado = 'venceu'; guardar(0); $('#vitoria-texto').textContent = `Você juntou as 15 peças e montou o troféu, com ${pontos} pontos. Agora que conhece minha rota, que tal conversar?`; mostrar('#vitoria'); return; }
-    estado = 'poder'; guardar(fase + 1); const f = FASES[fase], prox = FASES[fase + 1];
-    $('#poder-nome').textContent = `Novo poder: ${f.poder}`; $('#poder-texto').textContent = f.efeito;
-    $('#poder-peca').textContent = `Peças garantidas: ${PECAS.slice(fase * POR_FASE, (fase + 1) * POR_FASE).join(', ')}.${escaparam ? ' O chefe soltou as que escaparam.' : ''}`; $('#poder-proxima').textContent = `Próxima fase: ${prox.nome}. ${prox.texto}`; mostrar('#poder');
+  function abrirMenu() {
+    limpar(); estado = 'inicio'; fase = 0; trofeu.visible = false; montarCenario(0); montarMenu();
+    aviao.visible = true; aviao.rotation.z = 0; aviao.position.set(limite > 6 ? 5 : 1.5, 0, limite > 6 ? 0 : 5); mostrar('#inicio');
   }
+  function preparar(n) {
+    fase = n; const f = FASES[n]; montarCenario(n);
+    $('#preparo-nome').textContent = `Fase ${n + 1}: ${f.nome}`; $('#preparo-texto').textContent = f.texto;
+    $('#preparo-desafio').textContent = `Desafio: junte 3 peças do R-Max e vença o chefe ${f.chefe}. Arma: ${f.arma.charAt(0).toLowerCase() + f.arma.slice(1)}.`;
+    $('#reler').hidden = !feitas.has(n); mostrar('#preparo');
+  }
+  function contarHistoria(venceu) {
+    const f = FASES[fase]; estado = 'historia'; aviao.visible = false;
+    $('#historia-nome').textContent = f.nome; $('#historia-aviso').textContent = venceu ? `Fase vencida com ${pontos} pontos. Esta parte da minha história está aberta.` : 'Você já abriu esta parte da minha história.';
+    $('#capitulos').replaceChildren(...f.historia.map(([titulo, texto, link, rotulo]) => {
+      const d = criar('div'); d.append(criar('h3', titulo), criar('p', texto)); if (link) { const a = criar('a', rotulo); a.href = link; d.append(a); } return d;
+    }));
+    $('#ir-trofeu').hidden = !completo(); mostrar('#historia');
+  }
+  function mostrarTrofeu() {
+    limpar(); aviao.visible = false; trofeu.visible = true; montagem = 0; cenario.forEach((o) => cena.remove(o)); cenario = []; estado = 'venceu'; const f = FASES[4]; cena.background.set(f.ceu); cena.fog.color.set(f.ceu); chao.material.color.set(f.chao);
+    $('#vitoria-texto').textContent = `Você venceu as ${FASES.length} fases, juntou as ${PECAS.length} peças e montou o R-Max dourado. Agora que conhece minha rota, que tal conversar?`; mostrar('#vitoria');
+  }
+  function comecarFase(n) {
+    limpar(); fase = n; t = 0; nasce = 1.2; recarga = missil = 0; invulneravel = 1.5; carga = 0; vidas = VIDAS; pontos = 0;
+    recolhidas = aparicoes = 0; trofeu.visible = false; destino = null; aviao.visible = true; aviao.position.set(0, 0, fundo - 1); montarCenario(n); estado = 'jogo'; mostrar(null); placar();
+  }
+  function concluir() { limpar(); feitas.add(fase); guardar(); contarHistoria(true); }
   function pausar() { if (estado === 'jogo') { estado = 'pausa'; mostrar('#descanso'); } }
   function ligarAudio() { try { audio ??= new AudioContext(); audio.resume(); } catch { audio = null; } }
 
@@ -319,18 +370,16 @@
   });
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { atirando = false; toque = null; });
 
-  $('#comecar').onclick = () => { ligarAudio(); pontos = 0; comecarFase(0, VIDAS); };
-  $('#continuar').onclick = () => { ligarAudio(); pontos = 0; comecarFase(salva, VIDAS); };
-  $('#proxima').onclick = () => comecarFase(fase + 1, VIDAS);
-  $('#tentar').onclick = () => { pontos = pontosFase; comecarFase(fase, VIDAS); };
-  $('#repetir').onclick = () => { pontos = 0; comecarFase(0, VIDAS); };
+  $('#comecar').onclick = () => { ligarAudio(); comecarFase(fase); };
+  $('#tentar').onclick = $('#repetir').onclick = () => { ligarAudio(); comecarFase(fase); };
+  $('#reler').onclick = () => contarHistoria(false);
+  $('#ver-trofeu').onclick = $('#ir-trofeu').onclick = mostrarTrofeu;
+  palco.querySelectorAll('.ir-menu').forEach((b) => { b.onclick = abrirMenu; });
   $('#voltar').onclick = () => { estado = 'jogo'; antes = performance.now(); mostrar(null); placar(); };
   $('#pausa').onclick = pausar; $('#firewall').onclick = usarFirewall;
   $('#som').onclick = (e) => { som = !som; e.currentTarget.textContent = som ? 'Som ligado' : 'Som desligado'; };
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); }); addEventListener('blur', pausar);
 
-  let salva = 0; try { salva = Math.min(4, Math.max(0, Math.floor(+localStorage.getItem('missao-fase')) || 0)); } catch { /* começa do zero */ }
-  if (salva) { $('#continuar').hidden = false; $('#continuar').textContent = `Continuar da fase ${salva + 1}`; }
-  montarCenario(0); aviao.position.set(limite > 6 ? 5 : 1.5, 0, limite > 6 ? 0 : 5);
+  montarCenario(0); montarMenu(); aviao.position.set(limite > 6 ? 5 : 1.5, 0, limite > 6 ? 0 : 5);
   new ResizeObserver(medir).observe(tela); medir(); requestAnimationFrame(quadro);
 })();

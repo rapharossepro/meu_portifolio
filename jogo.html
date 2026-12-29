@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://rapharossepro.github.io/meu_portifolio/jogo.html">
   <meta property="og:image" content="https://rapharossepro.github.io/meu_portifolio/img/perfil.webp">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -38,24 +38,30 @@
     <div class="chefe" id="achou" role="status" hidden></div>
     <button class="op" id="firewall" type="button" hidden>Firewall</button>
     <div class="capa" id="inicio"><div class="largura">
-      <h1 tabindex="-1">Missão: chegar à cibersegurança</h1>
-      <p class="resumo" id="inicio-texto">São 5 fases, uma para cada etapa da minha carreira. Vença os chefes, libere poderes e junte as peças para montar o troféu.</p>
-      <div class="acoes"><button class="botao" id="comecar" type="button">Começar missão</button><button class="secundario" id="continuar" type="button" hidden></button></div>
+      <h1 tabindex="-1">Menu de missões</h1>
+      <p class="resumo" id="inicio-texto">Cada fase é uma parte da minha carreira. Escolha por onde começar, decole com o R-Max, vença o chefe e abra a história completa.</p>
+      <ol class="missoes" id="missoes"></ol>
+      <div class="acoes"><button class="botao" id="ver-trofeu" type="button" hidden>Ver o troféu</button></div>
     </div></div>
-    <div class="capa" id="poder" hidden><div class="largura">
-      <h2 tabindex="-1" id="poder-nome"></h2><p class="resumo" id="poder-texto"></p><p class="resumo" id="poder-peca"></p><p class="resumo" id="poder-proxima"></p>
-      <div class="acoes"><button class="botao" id="proxima" type="button">Ir para a próxima fase</button></div>
+    <div class="capa" id="preparo" hidden><div class="largura">
+      <h2 tabindex="-1" id="preparo-nome"></h2><p class="resumo" id="preparo-texto"></p><p class="resumo" id="preparo-desafio"></p>
+      <div class="acoes"><button class="botao" id="comecar" type="button">Decolar</button><button class="secundario" id="reler" type="button" hidden>Ler a história</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
+    </div></div>
+    <div class="capa" id="historia" hidden><div class="largura">
+      <h2 tabindex="-1" id="historia-nome"></h2><p class="resumo" id="historia-aviso"></p>
+      <div class="capitulos" id="capitulos"></div>
+      <div class="acoes"><button class="botao" id="ir-trofeu" type="button" hidden>Ver o troféu</button><button class="botao ir-menu" type="button">Menu de missões</button><button class="secundario" id="repetir" type="button">Jogar esta fase de novo</button></div>
     </div></div>
     <div class="capa" id="descanso" hidden><div class="largura">
-      <h2 tabindex="-1">Jogo pausado</h2><div class="acoes"><button class="botao" id="voltar" type="button">Continuar</button></div>
+      <h2 tabindex="-1">Jogo pausado</h2><div class="acoes"><button class="botao" id="voltar" type="button">Continuar</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
     </div></div>
     <div class="capa" id="derrota" hidden><div class="largura">
       <h2 tabindex="-1">O avião caiu</h2><p class="resumo" id="derrota-texto"></p>
-      <div class="acoes"><button class="botao" id="tentar" type="button">Tentar a fase de novo</button></div>
+      <div class="acoes"><button class="botao" id="tentar" type="button">Tentar de novo</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
     </div></div>
     <div class="capa" id="vitoria" hidden><div class="largura">
       <h2 tabindex="-1">Missão cumprida</h2><p class="resumo" id="vitoria-texto"></p>
-      <div class="acoes"><a class="botao" href="contato.html">Falar comigo</a><button class="secundario" id="repetir" type="button">Jogar de novo</button></div>
+      <div class="acoes"><a class="botao" href="contato.html">Falar comigo</a><button class="secundario ir-menu" type="button">Menu de missões</button></div>
     </div></div>
   </section>
 
@@ -66,8 +72,8 @@
         <div><dt>Teclado</dt><dd>Setas ou WASD para voar, espaço para atirar, X para usar o firewall e Esc para pausar.</dd></div>
         <div><dt>Mouse</dt><dd>Mova para voar e segure o botão para atirar.</dd></div>
         <div><dt>Celular</dt><dd>Arraste o dedo para voar. O avião atira enquanto você toca na tela.</dd></div>
-        <div><dt>Peças</dt><dd>São 15, do radome ao trem de pouso, 3 por fase. Passe pelos anéis dourados para recolher. Se uma escapar, o chefe da fase solta.</dd></div>
-        <div><dt>Poderes</dt><dd>Tiro duplo, tiro em leque, mísseis teleguiados e firewall, um por chefe vencido.</dd></div>
+        <div><dt>Peças</dt><dd>São 15, da fuselagem às derivas, 3 por fase. Juntas, formam o R-Max dourado, o troféu. Passe pelos anéis dourados para recolher. Se uma escapar, o chefe da fase solta.</dd></div>
+        <div><dt>Armas</dt><dd>Cada fase tem a sua: tiro simples, tiro duplo, tiro em leque, mísseis teleguiados e firewall.</dd></div>
       </dl>
     </section>
   </main>
@@ -79,6 +85,6 @@
     </div>
   </footer>
   <script src="js/vendor/three.min.js?v=2"></script>
-  <script src="js/missao.js?v=2"></script>
+  <script src="js/missao.js?v=3"></script>
 </body>
 </html>
