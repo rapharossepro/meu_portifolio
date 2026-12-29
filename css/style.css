@@ -176,7 +176,7 @@ p { max-width: 62ch; }
 @media (max-width: 800px) { .missoes { grid-template-columns: 1fr; gap: .5rem; margin-top: 1.25rem; } .missoes button { padding: .55rem .9rem; } }
 @media (max-width: 800px) { .missao #vitoria > .largura { margin-bottom: 0; } }
 
-/* Modo recrutador: na tela segue o site, na impressão vira currículo de uma página */
+/* Modo recrutador: na tela segue o site, na impressão vira currículo */
 .curriculo .cv-cargo { color: var(--texto); font-weight: 600; }
 .curriculo .secao { padding-top: 3.5rem; }
 .curriculo .ficha { margin-top: 1.25rem; }
@@ -192,7 +192,7 @@ p { max-width: 62ch; }
   .topo, .rodape, .pular, .acoes { display: none; }
   .largura { width: 100%; }
   .curriculo p { max-width: none; }   .cabeca { padding-top: 0; } .cabeca p { font-size: 11pt; margin-top: 4pt; }
-  h1 { font-size: 26pt; } h2 { font-size: 15pt; } h3 { font-size: 11pt; }
+  h1 { font-size: 26pt; } h2 { font-size: 15pt; break-after: avoid; } h3 { font-size: 11pt; }
   .cv-contato { margin-top: 6pt; gap: 2pt 14pt; }
   .curriculo .secao { padding-top: 12pt; } .curriculo .ficha { margin-top: 4pt; } .cv-linha { margin-top: 4pt; }
   .curriculo .ficha > div { grid-template-columns: 110pt 1fr; gap: 0 12pt; padding-block: 4.5pt; break-inside: avoid; }

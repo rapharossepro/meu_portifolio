@@ -9,7 +9,7 @@
     { nome: 'Infraestrutura', texto: 'Aos 14 anos, meu PlayStation quebrou. Achei um ferro de solda nas coisas do meu avô e resolvi consertar sozinho.', chefe: 'Curto-circuito', modelo: 0, vida: 80,
       arma: 'Tiro simples', aviao: 'r21', ceu: '#16212e', chao: '#3a4654', cenario: 'datacenter', historia: [
         ['Onde tudo começou', 'Consertei meu PlayStation com um ferro de solda. Desde então, quero entender como as coisas funcionam por dentro.'],
-        ['Engenharia de Telecomunicações, CEFET-RJ', 'Em 2013, aprendi na prática sobre componentes eletrônicos e hardware. Não concluí o curso, mas essa base me acompanha até hoje.'],
+        ['Engenharia de Telecomunicações, CEFET-RJ', 'De 2013 a 2016, aprendi na prática sobre componentes eletrônicos e hardware. Não concluí o curso, mas essa base me acompanha até hoje.'],
         ['Eletrônica, FAETEC Henrique Lage', 'De 2017 a 2018, ampliei a formação para programação, redes, controle e automação.']] },
     { nome: 'AWS', texto: 'Em 2025, entrei na Escola da Nuvem para estudar computação em nuvem. Saí certificado e voltei para ensinar.', chefe: 'Servidor sobrecarregado', modelo: 2, vida: 170,
       arma: 'Tiro duplo', aviao: 'r29', ceu: '#8fbbdc', chao: '#3f78a6', cenario: 'nuvens', historia: [
@@ -18,14 +18,14 @@
         ['8 alunos aprovados', 'É o resultado da mentoria na certificação da AWS.']] },
     { nome: 'DevOps', texto: 'Programar, automatizar e colocar para rodar: é aqui que meus projetos em Python entram.', chefe: 'Deploy de sexta-feira', modelo: 3, vida: 260,
       arma: 'Tiro em leque', aviao: 'r16', ceu: '#c98a6a', chao: '#4a4d52', cenario: 'porto', historia: [
-        ['Bootcamp de DevOps', 'Aprendi a usar Docker, Terraform e Ansible.'],
+        ['Bootcamp DevOps, Escola Atlântico Avanti', 'Aprendi a usar Docker, Terraform e Ansible.'],
         ['Bolsa Futuro Digital, Softex Pernambuco', 'Formação em desenvolvimento backend com Python, em 2025.'],
         ['Automação de dados financeiros', 'Projeto em Python que coleta dados de ações e gera relatórios com gráficos e exportação para Excel.', 'https://github.com/rapharossepro/finance_data_automation', 'Ver o código no GitHub'],
         ['SIDIAX', 'Sistema em desenvolvimento, com Python, inteligência artificial e AWS, para ajudar na busca de pessoas desaparecidas.', 'projetos.html', 'Ver nos projetos']] },
     { nome: 'Redes', texto: 'Durante a FAETEC, fui trabalhar na TI da Secretaria de Educação de Maricá.', chefe: 'Rede fora do ar', modelo: 1, vida: 350,
       arma: 'Mísseis teleguiados', aviao: 'r22', ceu: '#131d33', chao: '#2a3340', cenario: 'cidade', historia: [
-        ['TI da Secretaria de Educação de Maricá', 'Cuidei de computadores, redes e impressoras.'],
-        ['Suporte de primeiro e segundo nível', 'Atendimento a quem dependia desses equipamentos no dia a dia.']] },
+        ['TI da Secretaria de Educação de Maricá', 'De 2017 a 2021, cuidei de computadores, redes e impressoras.'],
+        ['Suporte de primeiro e segundo nível', 'Atendi usuários de Windows e Linux e trabalhei com Active Directory, VMware e Grafana.']] },
     { nome: 'Cibersegurança', texto: 'O próximo destino, junto com DevSecOps. Já montei hardware, cuidei de redes e estudei nuvem.', chefe: 'Ransomware', modelo: 4, vida: 500,
       arma: 'Firewall: aperte X ou toque no botão quando carregar', aviao: 'rmax', ceu: '#0b0f1f', chao: '#1b2230', cenario: 'base', historia: [
         ['Hoje', 'Sou projetista trainee de sistemas aeronáuticos na DESAER e diretor de processos da MCM Techno, cooperativa que fundei.'],
