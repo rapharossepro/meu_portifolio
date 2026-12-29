@@ -1,106 +1,80 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projetos - Raphael Del Rosse</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="img/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projetos | Raphael Del Rosse</title>
+  <meta name="description" content="Projetos de Raphael Del Rosse: SIDIAX, mentoria AWS, cooperativa DevMar e automação de dados financeiros.">
+  <meta property="og:title" content="Projetos | Raphael Del Rosse">
+  <meta property="og:description" content="Projetos de Raphael Del Rosse: SIDIAX, mentoria AWS, cooperativa DevMar e automação de dados financeiros.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rapharossepro.github.io/meu_portifolio/projetos.html">
+  <meta property="og:image" content="https://rapharossepro.github.io/meu_portifolio/img/perfil.webp">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <nav class="largura" aria-label="Principal">
+      <a class="marca" href="index.html">Raphael Del Rosse</a>
+      <ul class="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+        <li><a href="jogo.html">Jogo</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <header>
-        <nav class="navbar">
-            <div class="nav-logo">Raphael Del Rosse</div>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="sobre.html">Sobre</a></li>
-                <li><a href="projetos.html" class="active">Projetos</a></li>
-                <li><a href="contato.html">Contato</a></li>
-            </ul>
-        </nav>
+  <main id="conteudo" class="largura">
+    <header class="cabeca">
+      <h1>Projetos</h1>
+      <p>Tecnologia aplicada a pessoas, organizações e dados.</p>
     </header>
 
-    <main class="projects-container">
-        <h1>Meus Projetos</h1>
+    <article class="projeto principal">
+      <img src="img/sidiax.webp" width="1100" height="599" alt="Logo do SIDIAX: um olho com traços de circuito">
+      <div>
+        <h2>SIDIAX</h2>
+        <p class="papel">Em desenvolvimento</p>
+        <p>Sistema que usa visão computacional e reconhecimento facial para ajudar na busca de pessoas desaparecidas. Está em fase inicial e evolui junto com a minha graduação.</p>
+        <p>Feito com Python, inteligência artificial e AWS. O código é privado por enquanto.</p>
+      </div>
+    </article>
 
-        <div class="projects-grid">
-            
-            <!-- Projeto 1 - SIDIAX -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="img/Sidiax_logo.png" alt="Imagem do Projeto SIDIAX" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/dc2626?text=SIDIAX+Visão+Computacional'">
-                </div>
-                <div class="project-content">
-                    <h3>SIDIAX</h3>
-                    <span class="project-status">Em Desenvolvimento</span>
-                    <p>
-                        Projeto de visão computacional focado na busca de pessoas desaparecidas através de reconhecimento facial, biometria e características pessoais. Focado na criação e treinamento de Inteligência Artificial (IA), Machine Learning (ML) e bancos de dados estruturados. Projeto embrionário, porém sendo ativamente desenvolvido durante a graduação.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">IA & ML</span>
-                        <span class="tag">Visão Computacional</span>
-                        <span class="tag">Biometria</span>
-                        <span class="tag">Banco de Dados</span>
-                        <span class="tag">Python</span>
-                    </div>
-                    <a href="https://github.com/rapharossepro" class="project-link">Ver no GitHub →</a>
-                </div>
-            </div>
+    <article class="projeto sem-imagem">
+      <div class="numero">8<span>alunos aprovados na certificação</span></div>
+      <div>
+        <h2>Mentoria AWS Cloud Practitioner</h2>
+        <p class="papel">Mentor voluntário na Escola da Nuvem</p>
+        <p>Acompanhei 3 turmas em conceitos de nuvem, laboratórios práticos e simulados para a prova oficial da AWS.</p>
+      </div>
+    </article>
 
-            <!-- Projeto 2 - Cooperativa DevMar -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="img/Devmar_logo.png" alt="Logo da Cooperativa DevMar" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/dc2626?text=DevMar+Cooperativa'">
-                </div>
-                <div class="project-content">
-                    <h3>Cooperativa DevMar</h3>
-                    <span class="project-status">Cofundador</span>
-                    <p>
-                        Cooperativa formada por alunos de ADS e Engenharia de Software focada na área de desenvolvimento de soluções tecnológicas. Atuei na construção de todo o material burocrático da cooperativa, desde o estatuto até o regimento interno. Participei de todas as assembleias desde a pré-fundação até a sua formalização em março de 2026. Sou membro cofundador.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Gestão & Liderança</span>
-                        <span class="tag">Documentação</span>
-                        <span class="tag">Empreendedorismo</span>
-                        <span class="tag">Negócios</span>
-                    </div>
-                    <a href="https://linkedin.com/in/raphaeldelrosse" class="project-link">Ver no LinkedIn →</a>
-                </div>
-            </div>
+    <article class="projeto">
+      <div>
+        <h2>Cooperativa DevMar</h2>
+        <p class="papel">Cofundador</p>
+        <p>Cooperativa de tecnologia criada por alunos de ADS e Engenharia de Software. Participei das assembleias e da construção do estatuto e do regimento interno, até a formalização em março de 2026.</p>
+      </div>
+      <img src="img/devmar.webp" width="1100" height="550" loading="lazy" alt="Logo da cooperativa DevMar">
+    </article>
 
-            <!-- Projeto 4 - Mentoria AWS -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="img/AWS_Educate.png" alt="Imagem do Projeto de Mentoria AWS" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/dc2626?text=Mentoria+AWS'">
-                </div>
-                <div class="project-content">
-                    <h3>Mentoria AWS Cloud Practitioner</h3>
-                    <span class="project-status">Mentor</span>
-                    <p>
-                        Atuação como mentor técnico voluntário na ONG Escola da Nuvem para 3 turmas. O projeto envolveu a capacitação de alunos em conceitos de Cloud Computing, suporte em laboratórios práticos, resolução de simulados e orientação técnica. O acompanhamento contínuo e as estratégias de estudo aplicadas resultaram em 8 aprovações na certificação oficial AWS Certified Cloud Practitioner. Uma forte experiência de liderança, ensino e impacto social através da educação tecnológica.
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">AWS Cloud</span>
-                        <span class="tag">Liderança</span>
-                        <span class="tag">Mentoria</span>
-                        <span class="tag">Impacto Social</span>
-                    </div>
-                    <a href="https://linkedin.com/in/raphaeldelrosse" class="project-link">Ver no LinkedIn →</a>
-                </div>
-            </div>
+    <article class="projeto texto">
+      <h2>Automação de dados financeiros</h2>
+      <p class="papel">Projeto em Python</p>
+      <p>Coleta dados de ações e gera relatórios com gráficos e exportação para Excel.</p>
+      <p><a href="https://github.com/rapharossepro/finance_data_automation">Ver o código no GitHub</a></p>
+    </article>
+  </main>
 
-        </div>
-    </main>
-
-    <footer>
-        <p>© 2025 - Raphael Del Rosse. Todos os direitos reservados.</p>
-    </footer>
-
-    <div class="fixed-profile-left">
-        <img src="img/perfil.png" alt="Foto de Raphael Del Rosse">
+  <footer class="rodape">
+    <div class="largura">
+      <span>© 2026 Raphael Del Rosse</span>
+      <span>Maricá, RJ</span>
     </div>
-
-    <script src="js/script.js"></script>
+  </footer>
 </body>
 </html>

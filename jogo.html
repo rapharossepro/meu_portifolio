@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missão 3D | Raphael Del Rosse</title>
+  <meta name="description" content="Um jogo de avião em 3D com 5 fases inspiradas na carreira de Raphael Del Rosse.">
+  <meta property="og:title" content="Missão 3D | Raphael Del Rosse">
+  <meta property="og:description" content="Um jogo de avião em 3D com 5 fases inspiradas na carreira de Raphael Del Rosse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rapharossepro.github.io/meu_portifolio/jogo.html">
+  <meta property="og:image" content="https://rapharossepro.github.io/meu_portifolio/img/perfil.webp">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <nav class="largura" aria-label="Principal">
+      <a class="marca" href="index.html">Raphael Del Rosse</a>
+      <ul class="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="jogo.html" aria-current="page">Jogo</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="jogo missao" id="missao" aria-label="Missão 3D">
+    <canvas tabindex="-1" role="img" aria-label="Jogo de avião em 3D"></canvas>
+    <div class="placar" id="placar" hidden>
+      <div><strong id="fase"></strong><span id="dados"></span></div>
+      <div class="opcoes"><button class="op" id="som" type="button">Som ligado</button><button class="op" id="pausa" type="button">Pausar</button></div>
+    </div>
+    <div class="chefe" id="chefe" hidden><span id="chefe-nome"></span><progress id="chefe-vida" max="1" value="1" aria-label="Vida do chefe"></progress></div>
+    <div class="chefe" id="achou" role="status" hidden></div>
+    <button class="op" id="firewall" type="button" hidden>Firewall</button>
+    <div class="capa" id="inicio"><div class="largura">
+      <h1 tabindex="-1">Missão: chegar à cibersegurança</h1>
+      <p class="resumo" id="inicio-texto">São 5 fases, uma para cada etapa da minha carreira. Vença os chefes, libere poderes e junte as peças para montar o troféu.</p>
+      <div class="acoes"><button class="botao" id="comecar" type="button">Começar missão</button><button class="secundario" id="continuar" type="button" hidden></button></div>
+    </div></div>
+    <div class="capa" id="poder" hidden><div class="largura">
+      <h2 tabindex="-1" id="poder-nome"></h2><p class="resumo" id="poder-texto"></p><p class="resumo" id="poder-peca"></p><p class="resumo" id="poder-proxima"></p>
+      <div class="acoes"><button class="botao" id="proxima" type="button">Ir para a próxima fase</button></div>
+    </div></div>
+    <div class="capa" id="descanso" hidden><div class="largura">
+      <h2 tabindex="-1">Jogo pausado</h2><div class="acoes"><button class="botao" id="voltar" type="button">Continuar</button></div>
+    </div></div>
+    <div class="capa" id="derrota" hidden><div class="largura">
+      <h2 tabindex="-1">O avião caiu</h2><p class="resumo" id="derrota-texto"></p>
+      <div class="acoes"><button class="botao" id="tentar" type="button">Tentar a fase de novo</button></div>
+    </div></div>
+    <div class="capa" id="vitoria" hidden><div class="largura">
+      <h2 tabindex="-1">Missão cumprida</h2><p class="resumo" id="vitoria-texto"></p>
+      <div class="acoes"><a class="botao" href="contato.html">Falar comigo</a><button class="secundario" id="repetir" type="button">Jogar de novo</button></div>
+    </div></div>
+  </section>
+
+  <main id="conteudo" class="largura">
+    <section class="secao" aria-labelledby="como">
+      <h2 id="como">Como jogar</h2>
+      <dl class="ficha">
+        <div><dt>Teclado</dt><dd>Setas ou WASD para voar, espaço para atirar, X para usar o firewall e Esc para pausar.</dd></div>
+        <div><dt>Mouse</dt><dd>Mova para voar e segure o botão para atirar.</dd></div>
+        <div><dt>Celular</dt><dd>Arraste o dedo para voar. O avião atira enquanto você toca na tela.</dd></div>
+        <div><dt>Peças</dt><dd>São 15, do radome ao trem de pouso, 3 por fase. Passe pelos anéis dourados para recolher. Se uma escapar, o chefe da fase solta.</dd></div>
+        <div><dt>Poderes</dt><dd>Tiro duplo, tiro em leque, mísseis teleguiados e firewall, um por chefe vencido.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="largura">
+      <span>© 2026 Raphael Del Rosse</span>
+      <span>Maricá, RJ</span>
+    </div>
+  </footer>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/missao.js"></script>
+</body>
+</html>

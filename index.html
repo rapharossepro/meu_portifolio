@@ -1,65 +1,99 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio de Raphael Del Rosse, Desenvolvedor Back-End com foco em Python, Django e AWS Cloud Certified.">
-    <title>Portfólio - Raphael Del Rosse</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="img/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raphael Del Rosse | Sistemas aeronáuticos, nuvem e segurança</title>
+  <meta name="description" content="Projetista trainee de sistemas aeronáuticos na DESAER, fundador da MCM Techno e certificado AWS, a caminho de cibersegurança e DevSecOps.">
+  <meta property="og:title" content="Raphael Del Rosse | Sistemas aeronáuticos, nuvem e segurança">
+  <meta property="og:description" content="Projetista trainee de sistemas aeronáuticos na DESAER, fundador da MCM Techno e certificado AWS, a caminho de cibersegurança e DevSecOps.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rapharossepro.github.io/meu_portifolio/">
+  <meta property="og:image" content="https://rapharossepro.github.io/meu_portifolio/img/perfil.webp">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <nav class="largura" aria-label="Principal">
+      <a class="marca" href="index.html">Raphael Del Rosse</a>
+      <ul class="menu">
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="jogo.html">Jogo</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <header>
-        <nav class="navbar">
-            <div class="nav-logo">Raphael Del Rosse</div>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="sobre.html">Sobre</a></li>
-                <li><a href="projetos.html">Projetos</a></li>
-                <li><a href="contato.html">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
+  <section class="jogo" id="jogo" aria-label="Jogo: um voo pela minha carreira">
+    <canvas tabindex="-1" role="img" aria-label="Avião voando sobre uma paisagem com as etapas da carreira de Raphael"></canvas>
+    <div class="barra"><div class="largura barra-dentro">
+      <div class="aviso" id="aviso" role="status" hidden></div>
+      <div class="comandos"><span id="painel" hidden></span><button id="pausa" type="button" hidden>Pausar</button></div>
+    </div></div>
+    <div class="capa" id="capa"><div class="largura">
+      <h1>Raphael<br>Del Rosse</h1>
+      <p class="resumo">Da bancada de eletrônica aos sistemas aeronáuticos. Pilote o avião e conheça minha rota.</p>
+      <div class="acoes"><button class="botao" id="decolar" type="button">Decolar</button><a class="secundario" href="#sobre-mim">Ver sem jogar</a></div>
+    </div></div>
+    <div class="capa" id="fim" hidden><div class="largura">
+      <h2 tabindex="-1">Próximo destino à vista</h2>
+      <p class="resumo"><span id="resultado"></span> Agora que você conhece a rota, que tal conversar?</p>
+      <div class="acoes"><a class="botao" href="contato.html">Falar comigo</a><a class="secundario" href="jogo.html">Jogar a missão 3D</a><button class="secundario" id="de-novo" type="button">Voar de novo</button></div>
+    </div></div>
+  </section>
 
-    <main class="hero-container">
-        <div class="hero-text">
-            <h1></h1>
-            <h2 class="hero-subtitle">Desenvolvedor Back-End | Python | Django | AWS Cloud Certified 1x</h2>
-            
-            <div class="hero-description">
-                <p>Olá! Sou graduando em Análise e Desenvolvimento de Sistemas e um apaixonado por resolver problemas complexos através do código e da infraestrutura.</p>
-                
-                <p>No ecossistema de desenvolvimento, meu foco está na criação de backends eficientes com Python e Django, além de interfaces dinâmicas e modernas utilizando JavaScript, React e Next.js. Mas o desenvolvimento é apenas metade da jornada: sou fascinado pela cultura DevOps e pela automação em nuvem.</p>
-                
-                <p>Possuo a certificação AWS Certified Cloud Practitioner e venho me aprofundando para conquistar o nível Associate (Developer). Essa visão sistêmica me permitiu cofundar uma cooperativa de tecnologia, a DevMar, onde transformamos ideias em produtos digitais escaláveis e inteligentes.</p>
-            </div>
-
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-number">4º</span>
-                    <span class="stat-label">Período ADS</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">AWS</span>
-                    <span class="stat-label">Certified Cloud Practitioner</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">Python</span>
-                    <span class="stat-label">Django • Flask</span>
-                </div>
-            </div>
+  <main id="conteudo" class="largura">
+    <section class="abertura apresenta" id="sobre-mim">
+      <div>
+        <h2>Prazer, Raphael</h2>
+        <p class="resumo">Sou projetista trainee na DESAER e fundador da MCM Techno.</p>
+        <p class="cargo">Gosto de entender como as coisas funcionam por dentro, de um circuito a um avião.</p>
+        <div class="acoes">
+          <a class="botao" href="projetos.html">Ver projetos</a>
+          <a href="contato.html">Falar comigo</a>
         </div>
-    </main>
+      </div>
+      <img src="img/perfil.webp" width="800" height="925" alt="Raphael Del Rosse sorrindo, de blazer escuro e camisa clara">
+    </section>
 
-    <footer>
-        <p>© 2025 - Raphael Del Rosse. Todos os direitos reservados.</p>
-    </footer>
+    <section class="rota" aria-labelledby="rota-titulo">
+      <h2 id="rota-titulo">Minha rota</h2>
+      <div class="rota-area">
+        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 230 200 185 400 130 600 70"/>
+          <path class="previsto" d="M600 70 800 15"/>
+        </svg>
+        <ol>
+          <li style="--y:230px"><h3>Eletrônica</h3><p>Formação na FAETEC Henrique Lage</p></li>
+          <li style="--y:185px"><h3>Redes e suporte</h3><p>TI da Secretaria de Educação de Maricá</p></li>
+          <li style="--y:130px"><h3>Nuvem</h3><p>Certificação AWS Cloud Practitioner</p></li>
+          <li style="--y:70px"><h3>Aeronáutica</h3><p>Projeto de sistemas na DESAER</p></li>
+          <li style="--y:15px"><h3>Cibersegurança</h3><p>Próximo destino, com DevSecOps e infraestrutura</p></li>
+        </ol>
+      </div>
+    </section>
 
-    <div class="fixed-profile-left">
-        <img src="img/perfil.png" alt="Foto de Raphael Del Rosse">
+    <section class="secao" aria-labelledby="hoje">
+      <h2 id="hoje">O que faço hoje</h2>
+      <dl class="ficha">
+        <div><dt>DESAER</dt><dd>Projetista trainee na área de sistemas aeronáuticos.</dd></div>
+        <div><dt>MCM Techno</dt><dd>Fundador e diretor de processos de uma cooperativa de tecnologia, engenharia e arquitetura.</dd></div>
+        <div><dt>Universidade de Vassouras</dt><dd>4º período de Análise e Desenvolvimento de Sistemas, como bolsista do Passaporte Universitário.</dd></div>
+        <div><dt>Ferramentas</dt><dd>Python, AWS, inteligência artificial, HTML e CSS.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="largura">
+      <span>© 2026 Raphael Del Rosse</span>
+      <span>Maricá, RJ</span>
     </div>
-
-    <script src="js/script.js"></script>
+  </footer>
+  <script src="js/jogo.js"></script>
 </body>
 </html>
