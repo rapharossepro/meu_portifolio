@@ -6,35 +6,37 @@
 
   // Textos, cores e dificuldade: mude aqui. "historia" é o que abre por completo quando a fase é vencida
   const FASES = [
-    { nome: 'Infraestrutura', texto: 'Aos 14 anos, meu PlayStation quebrou. Achei um ferro de solda nas coisas do meu avô e resolvi consertar sozinho.', chefe: 'Curto-circuito', modelo: 0, vida: 45,
-      arma: 'Tiro simples', ceu: '#0c2a2a', chao: '#11493d', cenario: 'placa', historia: [
+    { nome: 'Infraestrutura', texto: 'Aos 14 anos, meu PlayStation quebrou. Achei um ferro de solda nas coisas do meu avô e resolvi consertar sozinho.', chefe: 'Curto-circuito', modelo: 0, vida: 80,
+      arma: 'Tiro simples', aviao: 'r21', ceu: '#16212e', chao: '#3a4654', cenario: 'datacenter', historia: [
         ['Onde tudo começou', 'Consertei meu PlayStation com um ferro de solda. Desde então, quero entender como as coisas funcionam por dentro.'],
         ['Engenharia de Telecomunicações, CEFET-RJ', 'Em 2013, aprendi na prática sobre componentes eletrônicos e hardware. Não concluí o curso, mas essa base me acompanha até hoje.'],
         ['Eletrônica, FAETEC Henrique Lage', 'De 2017 a 2018, ampliei a formação para programação, redes, controle e automação.']] },
-    { nome: 'AWS', texto: 'Em 2025, entrei na Escola da Nuvem para estudar computação em nuvem. Saí certificado e voltei para ensinar.', chefe: 'Servidor sobrecarregado', modelo: 2, vida: 95,
-      arma: 'Tiro duplo', ceu: '#6e9cc0', chao: '#4d80a8', cenario: 'nuvens', historia: [
+    { nome: 'AWS', texto: 'Em 2025, entrei na Escola da Nuvem para estudar computação em nuvem. Saí certificado e voltei para ensinar.', chefe: 'Servidor sobrecarregado', modelo: 2, vida: 170,
+      arma: 'Tiro duplo', aviao: 'r29', ceu: '#8fbbdc', chao: '#3f78a6', cenario: 'nuvens', historia: [
         ['AWS Certified Cloud Practitioner', 'Estudei computação em nuvem na Escola da Nuvem e conquistei a certificação em 2025.'],
         ['Mentor voluntário', 'Voltei para acompanhar 3 turmas em conceitos de nuvem, laboratórios práticos e simulados para a prova oficial.'],
         ['8 alunos aprovados', 'É o resultado da mentoria na certificação da AWS.']] },
-    { nome: 'DevOps', texto: 'Programar, automatizar e colocar para rodar: é aqui que meus projetos em Python entram.', chefe: 'Deploy de sexta-feira', modelo: 3, vida: 140,
-      arma: 'Tiro em leque', ceu: '#c9705a', chao: '#1d4f66', cenario: 'ilhas', historia: [
+    { nome: 'DevOps', texto: 'Programar, automatizar e colocar para rodar: é aqui que meus projetos em Python entram.', chefe: 'Deploy de sexta-feira', modelo: 3, vida: 260,
+      arma: 'Tiro em leque', aviao: 'r16', ceu: '#c98a6a', chao: '#4a4d52', cenario: 'porto', historia: [
         ['Bolsa Futuro Digital, Softex Pernambuco', 'Formação em desenvolvimento backend com Python, em 2025.'],
         ['Automação de dados financeiros', 'Projeto em Python que coleta dados de ações e gera relatórios com gráficos e exportação para Excel.', 'https://github.com/rapharossepro/finance_data_automation', 'Ver o código no GitHub'],
         ['SIDIAX', 'Sistema em desenvolvimento, com Python, inteligência artificial e AWS, para ajudar na busca de pessoas desaparecidas.', 'projetos.html', 'Ver nos projetos']] },
-    { nome: 'Redes', texto: 'Durante a FAETEC, fui trabalhar na TI da Secretaria de Educação de Maricá.', chefe: 'Rede fora do ar', modelo: 1, vida: 185,
-      arma: 'Mísseis teleguiados', ceu: '#131d33', chao: '#1a2638', cenario: 'cidade', historia: [
+    { nome: 'Redes', texto: 'Durante a FAETEC, fui trabalhar na TI da Secretaria de Educação de Maricá.', chefe: 'Rede fora do ar', modelo: 1, vida: 350,
+      arma: 'Mísseis teleguiados', aviao: 'r22', ceu: '#131d33', chao: '#2a3340', cenario: 'cidade', historia: [
         ['TI da Secretaria de Educação de Maricá', 'Cuidei de computadores, redes e impressoras.'],
         ['Suporte de primeiro e segundo nível', 'Atendimento a quem dependia desses equipamentos no dia a dia.']] },
-    { nome: 'Cibersegurança', texto: 'O próximo destino, junto com DevSecOps. Já montei hardware, cuidei de redes e estudei nuvem.', chefe: 'Ransomware', modelo: 4, vida: 270,
-      arma: 'Firewall: aperte X ou toque no botão quando carregar', ceu: '#0b0f1f', chao: '#101630', cenario: 'cofre', historia: [
+    { nome: 'Cibersegurança', texto: 'O próximo destino, junto com DevSecOps. Já montei hardware, cuidei de redes e estudei nuvem.', chefe: 'Ransomware', modelo: 4, vida: 500,
+      arma: 'Firewall: aperte X ou toque no botão quando carregar', aviao: 'rmax', ceu: '#0b0f1f', chao: '#1b2230', cenario: 'base', historia: [
         ['Hoje', 'Sou projetista trainee de sistemas aeronáuticos na DESAER e diretor de processos da MCM Techno, cooperativa que fundei.'],
         ['Para onde vou', 'Estou direcionando minha carreira para cibersegurança e DevSecOps, com interesse especial em infraestrutura. Agora quero aprender a proteger tudo o que já montei.', 'contato.html', 'Falar comigo']] },
   ];
+  const AVIOES = { r21: 'R-21, inspirado nos MiG de asa delta', r29: 'R-29, inspirado nos MiG de dois motores', r16: 'R-16, inspirado nos caças leves de um motor', r22: 'R-22, inspirado no F-22', rmax: 'R-Max', r2: 'R-2, bombardeiro stealth' };
   // Três peças por fase, na ordem em que aparecem. Juntas, formam o troféu
   const PECAS = ['Fuselagem', 'Bico', 'Cabine', 'Entradas de ar', 'Asa esquerda', 'Asa direita', 'Canard esquerdo', 'Canard direito', 'Elevons',
     'Motor esquerdo', 'Motor direito', 'Bocais de escape', 'Míssil esquerdo', 'Míssil direito', 'Derivas'];
   const POR_FASE = 3;
-  const DURACAO = 24, VIDAS = 5, CARGA = 12;
+  // Segundos de voo antes do chefe, vidas e abates para carregar o firewall
+  const DURACAO = 65, VIDAS = 5, CARGA = 12;
 
   let desenhista;
   try { desenhista = new T.WebGLRenderer({ canvas: tela, antialias: true }); }
@@ -80,7 +82,49 @@
   // Centro de cada peça, para ela girar no meio do anel
   const CENTRO = [[0, .3], [0, -1.9], [0, -.75], [0, 0], [-1.3, .7], [1.3, .7], [-.7, -.85], [.7, -.85], [0, 1.65], [-.32, 1.35], [.32, 1.35], [0, 2.3], [-1.45, .5], [1.45, .5], [0, 1.45]];
   function criarAviao(ouro) { const a = new T.Group(); PECAS.forEach((_, n) => a.add(criarParte(n, ouro))); return a; }
-  const piscarChamas = (a) => a.children[11].children.forEach((c) => { if (c.name === 'chama') c.scale.y = .7 + Math.random() * .6; });
+  // Um avião por fase, mais o stealth de prêmio. Todos com desenho simplificado nosso
+  function criarModelo(tipo) {
+    if (tipo === 'rmax') return criarAviao();
+    const g = new T.Group(), D90 = Math.PI / 2;
+    const par = (nome, esp, cantos, cor, y = 0, rz = 0, x = 0) => { for (const k of [-1, 1]) peca(g, chapa(tipo + nome + k, esp, cantos.map(([a, z]) => [a * k, z])), mat(cor), k * x, y, 0, 0, 0, k * rz); };
+    const deriva = (nome, cantos, cor, x, y, rz) => peca(g, chapa(tipo + nome, .08, cantos), mat(cor), x, y, 0, 0, 0, rz);
+    const fogo = (x, y, z, r = .2) => { peca(g, geo('Cylinder', r * 1.45, r * 1.2, .4, 10), mat('#2b3742'), x, y, z - .15, -D90); peca(g, geo('Cone', r, 1.1, 8), mat('#ffb347', 1), x, y, z + .55, D90).name = 'chama'; };
+    const cabine = (z, y, c, cor = '#1d3346') => peca(g, geo('Sphere', .24, 10, 8), mat(cor), 0, y, z).scale.set(.9, .9, c);
+    if (tipo === 'r21') {
+      const C = '#d5dde3', V = '#2f7d5b';
+      peca(g, geo('Cylinder', .42, .44, 3.7, 12), mat(C), 0, 0, .1, -D90); peca(g, geo('Cylinder', .33, .42, .5, 12), mat(V), 0, 0, -2, -D90); peca(g, geo('Cone', .2, .7, 10), mat('#56697b'), 0, 0, -2.45, -D90);
+      par('asa', .09, [[.35, -.7], [2, 1.15], [2, 1.35], [.35, 1.3]], C); par('faixa', .1, [[1.6, .7], [2, 1.15], [2, 1.35], [1.6, 1.34]], V, .02);
+      par('cauda', .08, [[.35, 1.45], [1.15, 2.1], [1.15, 2.35], [.35, 2.1]], V); deriva('der', [[.3, .5], [1.45, 1.75], [1.45, 2.2], [.3, 2.05]], V, 0, 0, D90);
+      peca(g, geo('Box', .26, .26, 2), mat(C), 0, .4, .5); cabine(-.95, .36, 1.8); fogo(0, 0, 2.15, .27);
+    } else if (tipo === 'r29') {
+      const C = '#8fa9bd', E = '#5b7489';
+      peca(g, geo('Cylinder', .26, .42, 2.4, 10), mat(C), 0, .08, -.7, -D90); peca(g, geo('Cone', .26, 1, 10), mat('#eef3f6'), 0, .08, -2.4, -D90);
+      par('raiz', .14, [[.15, -1.6], [.75, -.3], [.75, 1.2], [.15, 1.2]], C, .1); par('asa', .1, [[.6, -.35], [2.3, .75], [2.3, 1.2], [.6, 1.15]], C, .04);
+      par('ponta', .11, [[1.95, .52], [2.3, .75], [2.3, 1.2], [1.95, 1.19]], '#ffd15c', .05); par('cauda', .08, [[.65, 1.45], [1.6, 2.1], [1.6, 2.45], [.65, 2.15]], E);
+      for (const k of [-1, 1]) { peca(g, geo('Box', .44, .42, 2.7), mat(E), k * .47, -.12, .75); fogo(k * .47, -.08, 2.2); deriva('der' + k, [[0, .9], [1.15, 1.6], [1.15, 2.05], [0, 1.9]], E, k * .66, .05, k > 0 ? D90 - .12 : D90 + .12); }
+      cabine(-1.15, .36, 1.9);
+    } else if (tipo === 'r16') {
+      const C = '#c9b48a', E = '#8b6f47';
+      peca(g, geo('Cylinder', .3, .42, 3.2, 10), mat(C), 0, 0, .3, -D90); peca(g, geo('Cone', .3, 1.2, 10), mat('#56697b'), 0, 0, -1.9, -D90); peca(g, geo('Box', .5, .3, 1.5), mat(E), 0, -.38, -.1); peca(g, geo('Box', .4, .2, .06), mat('#1a2a38'), 0, -.38, -.87);
+      par('raiz', .12, [[.15, -1.2], [.5, -.4], [.5, .8], [.15, .8]], E, .06); par('asa', .1, [[.35, -.35], [1.85, .65], [1.85, .95], [.35, 1]], C);
+      par('cauda', .08, [[.35, 1.35], [1.1, 1.8], [1.1, 2.1], [.35, 2]], E); deriva('der', [[.25, .7], [1.4, 1.55], [1.4, 2.05], [.25, 1.95]], E, 0, 0, D90);
+      for (const k of [-1, 1]) { peca(g, geo('Cylinder', .06, .06, 1.1, 6), mat('#eef3f6'), k * 1.9, 0, .6, D90); }
+      cabine(-.95, .3, 2.1, '#e0a93a'); fogo(0, 0, 2.05, .25);
+    } else if (tipo === 'r22') {
+      const C = '#8b98a5', E = '#66737f';
+      par('nariz', .34, [[0, -2.7], [.02, -2.7], [.5, -1], [0, -1]], C); par('corpo', .46, [[0, -1], [.5, -1], [.85, -.3], [0, -.3]], C); par('dorso', .5, [[0, -.3], [.85, -.3], [.75, 1.9], [0, 1.9]], C);
+      par('asa', .1, [[.75, -.5], [2.35, .85], [2.2, 1.25], [.75, 1.45]], E); par('cauda', .08, [[.7, 1.5], [1.55, 1.95], [1.45, 2.5], [.7, 2.3]], E);
+      for (const k of [-1, 1]) { deriva('der' + k, [[0, .7], [1.15, 1.35], [1.15, 1.85], [0, 1.8]], C, k * .7, .15, k > 0 ? 1.1 : Math.PI - 1.1); peca(g, geo('Box', .5, .16, .4), mat('#2b3742'), k * .34, 0, 2.05); peca(g, geo('Cone', .17, 1, 4), mat('#8fd6ff', 1), k * .34, 0, 2.7, D90).name = 'chama'; }
+      cabine(-1.15, .2, 2.1, '#e0a93a');
+    } else {
+      const C = '#4d5966', E = '#39434e', B = '#7fc8ff';
+      par('centro', .3, [[0, -1.7], [1.2, -.6], [1.2, .75], [0, 1.45]], C, .04); par('asa', .14, [[1.1, -.68], [3.3, 1.35], [2.9, 1.75], [1.1, .82]], C); par('dente', .12, [[.55, .9], [1.7, .9], [1.15, 1.6], [1.1, 1.6]], E);
+      peca(g, geo('Sphere', .5, 12, 8), mat(E), 0, .16, -.2).scale.set(1, .6, 2.1); cabine(-.95, .32, 1.3, '#e0a93a');
+      for (const k of [-1, 1]) { peca(g, geo('Box', .5, .22, 1), mat(E), k * .8, .24, 0); peca(g, geo('Box', .42, .05, .3), mat(B, 1), k * .8, .26, .72); }
+    }
+    return g;
+  }
+  const piscarChamas = (a) => a.traverse((c) => { if (c.name === 'chama') c.scale.y = .7 + Math.random() * .6; });
   function criarInimigo(tipo) {
     const g = new T.Group();
     if (tipo === 'bug') {
@@ -110,34 +154,64 @@
   // Cenário que passa por baixo do avião
   const chao = peca(cena, geo('Plane', 240, 240), new T.MeshStandardMaterial({ roughness: 1 }), 0, -8, -40, -Math.PI / 2);
   let cenario = [];
-  function enfeite(tipo) {
+  const TRECHO = 12.2, TRECHOS = 10;
+  // Cada trecho é um pedaço inteiro do lugar, com 12 m de comprimento, que se repete com variações
+  function criarTrecho(tipo, i) {
     const g = new T.Group(), r = Math.random, um = (l) => l[Math.floor(r() * l.length)];
-    if (tipo === 'placa') {
-      if (r() < .5) { const w = 2 + r() * 3; peca(g, geo('Box', 1, 1, 1), mat('#14201f'), 0, .5, 0).scale.set(w, .9, w * .7); for (const l of [-1, 1]) peca(g, geo('Box', 1, 1, 1), mat('#d9b25a'), l * w * .55, .2, 0).scale.set(.3, .2, w * .6); }
-      else { peca(g, geo('Box', .22, .05, 14), mat('#2f8f6f'), 0, .05, 0); peca(g, geo('Cylinder', .5, .5, 1.6, 10), mat(um(['#35506a', '#cf2626', '#d9b25a'])), 0, .8, 5); }
-    } else if (tipo === 'cidade') {
-      const h = 1.5 + r() * 4.5, w = 1.8 + r() * 1.5; peca(g, geo('Box', 1, 1, 1), mat(um(['#2a3d55', '#35506a', '#24344a'])), 0, h / 2, 0).scale.set(w, h, w);
-      for (let i = 0; i < 4; i++) peca(g, geo('Box', .35, .3, .1), mat('#ffd9a0', 1), (r() - .5) * w * .7, .6 + r() * (h - 1), w / 2 + .03);
+    const cx = (w, h, d, cor, x, y, z, brilho) => { const p = peca(g, geo('Box', 1, 1, 1), mat(cor, brilho), x, y + h / 2, z); p.scale.set(w, h, d); return p; };
+    if (tipo === 'datacenter') {
+      for (const x of [-31.5, -22.5, -13.5, -4.5, 4.5, 13.5, 22.5, 31.5]) {
+        cx(3.6, 4.4, 10.4, '#1a222c', x, 0, 0); cx(.5, .15, 12.2, '#d9a92f', x - 1, 4.7, 0); cx(1.2, .12, 9.4, '#2d3946', x + .6, 4.4, 0);
+        for (const y of [1.2, 2.3, 3.4]) cx(2.8, .14, .06, um(['#4fe08a', '#4fe08a', '#7fc8ff', '#ffb347']), x, y, 5.2, 1);
+        if (Math.abs(x) < 25) { cx(.18, .04, 12.2, '#4fb4ea', x + 4.5, 0, 0, 1); for (const z of [-3, 3]) peca(g, geo('Cylinder', .5, .5, .12, 12), mat('#0e141b'), x + .6, 4.56, z); }
+      }
+      cx(72, .03, .08, '#4c5a69', 0, 0, 6.1);
     } else if (tipo === 'nuvens') {
-      for (let i = 0; i < 4; i++) peca(g, geo('Icosahedron', 1, 1), mat('#f4f8fb'), (i - 1.5) * 1.3, r(), r()).scale.setScalar(1 + r());
-    } else if (tipo === 'ilhas') {
-      const h = 2 + r() * 3.5; peca(g, geo('Cylinder', 1, 1, .3, 9), mat('#e0bd85'), 0, .1, 0).scale.set(h, 1, h); peca(g, geo('Cone', 1, 1, 7), mat(um(['#2f6b4d', '#3d7d57', '#28573f'])), 0, h / 2, 0).scale.set(h * .8, h, h * .8);
+      for (let n = 0; n < 8; n++) { const x = (r() - .5) * 76, z = (r() - .5) * 11, y = .3 + r() * 3, q = 1.3 + r() * 1.6; for (let k = 0; k < 4; k++) peca(g, geo('Icosahedron', 1, 2), mat(k % 2 ? '#f6f9fb' : '#e3ebf2'), x + (k - 1.5) * q, y + r() * .5, z + r() * q).scale.set(q * (1 + r() * .4), q * .6, q); }
+      if (i % 3 === 0) { const x = um([-1, 1]) * (12 + r() * 16); peca(g, geo('Cone', 5, 5, 7), mat('#5c6b78'), x, 2.2, 0); peca(g, geo('Cone', 2.1, 2.1, 7), mat('#ffffff'), x, 3.75, 0); }
+    } else if (tipo === 'porto') {
+      const cores = ['#b5412f', '#2f6f9f', '#d08a2e', '#3f7d58', '#8a939b', '#7a3550'];
+      for (const x of [-10.5, -7.5, -1.5, 1.5, 7.5, 10.5, 16.5, 19.5, 25.5, 28.5]) { const n = 1 + Math.floor(r() * 3); if (r() < .12) continue; for (let k = 0; k < n; k++) { cx(2.5, 1.5, 7.5, um(cores), x, k * 1.55, 0); } cx(2.1, .05, .1, '#e8e2d2', x, n * 1.55 - .02, 2.5); }
+      for (const x of [-4.5, 4.5, 13.5]) cx(.15, .03, 6, '#f0c14a', x, 0, 0, 1);
+      cx(30, .06, 12.3, '#1f5a73', -30, 0, 0); cx(1, .5, 12.2, '#9aa3a8', -14.6, 0, 0); cx(4 + r() * 4, .02, .12, '#7fb4c6', -19 - r() * 10, .08, r() * 5);
+      if (i % 5 === 1) { cx(5.5, 1.6, 11.8, '#8a2f2a', -21.5, 0, 0); for (const z of [-3.2, .8]) for (const x of [-22.8, -20.2]) cx(2.3, 1.4, 3.6, um(cores), x, 1.6, z); cx(4.5, 3, 1.6, '#eef3f6', -21.5, 1.6, 4.4); }
+      if (i % 5 === 3) { for (const x of [-14, -9]) for (const z of [-3, 3]) cx(.4, 5.6, .4, '#e0632e', x, 0, z); for (const z of [-3, 3]) cx(16, .4, .4, '#e0632e', -15, 5.5, z); cx(1.4, .7, 5.6, '#eef3f6', -19, 5, 0); }
+    } else if (tipo === 'cidade') {
+      cx(6, .04, 12.3, '#161c25', 0, 0, 0); for (const z of [-4, 0, 4]) cx(.18, .03, 1.9, '#e8e2d2', 0, .05, z); for (const l of [-1, 1]) cx(.6, .12, 12.2, '#56616e', l * 3.3, 0, 0);
+      cx(80, .03, 2.2, '#161c25', 0, 0, -5);
+      for (const x of [-34, -27, -20, -13, -7, 7, 13, 20, 27, 34]) {
+        const h = 1.8 + r() * 3.6, w = 3.6 + r() * 1.6, d = 5 + r() * 2; cx(w, h, d, um(['#3a4a5e', '#4a5667', '#5a4d4a', '#33465c']), x, 0, 1.2);
+        cx(1, .4, 1, '#8a939b', x + .7, h, .6); for (let k = 1; k * .95 < h - .3; k++) cx(w * (.4 + r() * .5), .28, .05, um(['#ffd9a0', '#ffe9c4', '#9ecbe8']), x, k * .95 - .3, 1.22 + d / 2, 1);
+      }
+      for (const l of [-1, 1]) { cx(.14, 3.4, .14, '#6d5a48', l * 4.1, 0, -3); cx(1.3, .1, .1, '#6d5a48', l * 4.1, 3.1, -3); for (const a of [-.5, .5]) cx(.04, .04, 12.2, '#0c1118', l * 4.1 + a, 3.2, 0); }
+      if (i % 2 === 0) { const x = um([-10, 10, -16.6, 16.6]); for (const [a, b] of [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5]]) cx(.1, 6, .1, '#d6dde2', x + a, 0, -2 + b); for (const y of [1.5, 3, 4.5, 6]) cx(1.1, .09, 1.1, y % 3 ? '#d6dde2' : '#cf3a2e', x, y, -2); peca(g, geo('Sphere', .2, 8, 6), mat('#ff4d40', 1), x, 6.4, -2); peca(g, geo('Cylinder', .6, .3, .25, 12), mat('#eef3f6'), x, 4, -1.3, Math.PI / 2); }
     } else {
-      const h = 1 + r() * 4; peca(g, geo('Box', 1.4, 1, 1.4), mat('#1f2a55'), 0, h / 2, 0).scale.y = h; peca(g, geo('Box', 1.5, .12, 1.5), mat(um(['#ff8479', '#7fc8ff']), 1), 0, h, 0); peca(g, geo('Box', .08, .05, 16), mat('#3b4a8c', 1), 2, .05, 0);
+      cx(9, .04, 12.3, '#0f141d', 0, 0, 0); for (const z of [-3, 3]) cx(.35, .03, 3, '#c9d3dc', 0, .05, z); for (const l of [-1, 1]) for (const z of [-4, 0, 4]) cx(.25, .15, .25, '#7fc8ff', l * 4.8, 0, z, 1);
+      for (const l of [-1, 1]) {
+        if (i % 2) { peca(g, geo('Cylinder', 3.2, 3.2, 9, 16), mat('#46525f'), l * 11, 0, 0, Math.PI / 2); cx(4, 2.1, .1, '#0c1118', l * 11, 0, 4.5); cx(3.6, .12, .12, '#ffd15c', l * 11, 2.2, 4.55, 1); }
+        else { cx(5, 1.5, 5, '#3a4552', l * 11, 0, 0); peca(g, geo('Sphere', 1.7, 14, 10), mat('#d6dde2'), l * 11, 2.6, 0); }
+        // O firewall: muralha em brasa dos dois lados da base
+        cx(1, 2.6, 12.2, '#5a2a22', l * 18, 0, 0); cx(1.15, .25, 12.2, '#ff7a3c', l * 18, 2.6, 0, 1); for (const z of [-4, 0, 4]) { peca(g, geo('Cone', .5, 1.3 + r(), 5), mat('#ffb347', 1), l * 18, 3.3, z + r()); cx(.2, 1.6, .5, '#ff5a3c', l * 17.45, .4, z, 1); }
+        cx(5, 1 + r() * 2.5, 6, '#2b3542', l * 25, 0, 0); cx(3, .12, .1, '#ff4d40', l * 25, .7, 3.05, 1); cx(6, 1 + r() * 2, 5, '#252e3a', l * 34, 0, 2);
+      }
+      if (i % 4 === 0) { const l = um([-1, 1]); cx(.5, 4.2, .5, '#56616e', l * 7, 0, 0); cx(1.6, .9, 1.6, '#2b3542', l * 7, 4.2, 0); cx(1.3, .3, .1, '#fff0b8', l * 7, 4.5, .85, 1); }
     }
     return g;
   }
   function montarCenario(n) {
     const f = FASES[n]; cenario.forEach((o) => cena.remove(o));
     cena.background.set(f.ceu); cena.fog.color.set(f.ceu); chao.material.color.set(f.chao);
-    cenario = Array.from({ length: 64 }, (_, i) => { const o = enfeite(f.cenario); o.position.set((Math.random() - .5) * 74, -8, 15 - i * 1.9); cena.add(o); return o; });
+    cenario = Array.from({ length: TRECHOS }, (_, i) => { const o = criarTrecho(f.cenario, i); o.position.set(0, -8, 12 - i * TRECHO); cena.add(o); return o; });
   }
 
   // Estado
-  const aviao = criarAviao(); cena.add(aviao);
+  const aviao = new T.Group(), modelos = {}; cena.add(aviao);
+  function vestir(tipo) { aviao.clear(); aviao.add(modelos[tipo] ??= criarModelo(tipo)); }
+  vestir('rmax');
   const onda = peca(cena, geo('Torus', 1, .06, 6, 48), mat('#ff8479', 1), 0, 0, 0, Math.PI / 2); onda.visible = false;
   const trofeu = new T.Group(), miniatura = criarAviao('#e9b949'); trofeu.visible = false; cena.add(trofeu); trofeu.add(miniatura);
   peca(trofeu, geo('Cylinder', .1, .1, 1.5, 8), mat('#e9b949'), 0, -1, 0); peca(trofeu, geo('Cylinder', 1, 1.3, .7, 8), mat('#5a3422'), 0, -2, 0); peca(trofeu, geo('Box', 1, .3, .1), mat('#e9b949'), 0, -2, 1.16);
+  const premio = criarModelo('r2'); premio.position.set(0, 2.5, 0); premio.scale.setScalar(.7); trofeu.add(premio);
   let item = null, recolhidas = 0, aparicoes = 0, montagem = 0, tempoAviso = 0;
   let estado = 'inicio', fase = 0, vidas, pontos = 0, t, nasce, recarga, missil, invulneravel, carga, chefe, limite = 9, fundo = 3, tempoOnda = 0;
   let inimigos = [], tiros = [], tirosInimigos = [], cacos = [], teclas = {}, destino = null, atirando = false;
@@ -183,7 +257,7 @@
   }
 
   function nascer() {
-    const tipos = ['bug', 'bug', 'zig', 'atirador', 'cacador'].slice(0, 2 + Math.min(3, fase + (t > 12 ? 1 : 0)));
+    const tipos = ['bug', 'bug', 'zig', 'atirador', 'cacador'].slice(0, 2 + Math.min(3, fase + (t > 25 ? 1 : 0) + (t > 45 ? 1 : 0)));
     const tipo = tipos[Math.floor(Math.random() * tipos.length)], x = (Math.random() * 2 - 1) * limite;
     const quantos = tipo === 'bug' && Math.random() < .5 ? 3 : 1;
     for (let i = 0; i < quantos; i++) {
@@ -225,7 +299,7 @@
       if (acabou) tirar(tiros, i);
     }
     // Inimigos
-    if (t < DURACAO) { nasce -= dt; if (nasce <= 0) { nasce = 1.25 - fase * .14; nascer(); } }
+    if (t < DURACAO) { nasce -= dt; if (nasce <= 0) { nasce = 1.3 - fase * .12 - t / DURACAO * .2; nascer(); } }
     else if (!chefe && !inimigos.length) {
       const m = criarChefe(fase); m.position.set(0, 0, -55); cena.add(m); chefe = { m, vida: FASES[fase].vida, t: 0, tiro: 2 };
       $('#chefe-nome').textContent = FASES[fase].chefe; $('#chefe').hidden = false; bip(110, 70, .7, .09, 'sawtooth');
@@ -241,14 +315,14 @@
       else if (q.z > 13) tirar(inimigos, i);
     }
     // Peças do troféu: se alguma escapar, o chefe da fase solta
-    if (!item && aparicoes < POR_FASE && t > 4 + aparicoes * 6.5) {
+    if (!item && aparicoes < POR_FASE && t > 8 + aparicoes * 20) {
       const n = fase * POR_FASE + aparicoes++; item = new T.Group(); const eixo = new T.Group(), parte = criarParte(n, '#e9b949'), pequena = [2, 6, 7, 9, 10, 11, 12, 13].includes(n); parte.position.set(-CENTRO[n][0], n === 12 || n === 13 ? .24 : 0, -CENTRO[n][1]); eixo.add(parte); eixo.scale.setScalar(pequena ? 1.8 : 1.2); item.add(eixo); item.nome = PECAS[n];
       peca(item, geo('Torus', 1.9, .1, 6, 24), mat('#fff0b8', 1), 0, 0, 0, Math.PI / 2);
       item.position.set((Math.random() * 1.4 - .7) * limite, 0, -45); cena.add(item);
     }
     if (item) {
       item.position.z += 9 * dt; item.children[0].rotation.y += dt * 2;
-      if (Math.hypot(item.position.x - p.x, item.position.z - p.z) < 2.5) { recolhidas++; $('#achou').textContent = `Peça recolhida: ${item.nome}`; $('#achou').hidden = false; tempoAviso = 1.7; explodir(item.position, '#ffd15c', 14); pontos += 100; bip(520, 1300, .35, .07); cena.remove(item); item = null; }
+      if (Math.hypot(item.position.x - p.x, item.position.z - p.z) < 2.5) { recolhidas++; const cura = vidas < VIDAS; if (cura) vidas++; $('#achou').textContent = `Peça recolhida: ${item.nome}${cura ? '. Mais uma vida!' : ''}`; $('#achou').hidden = false; tempoAviso = 1.7; explodir(item.position, '#ffd15c', 14); pontos += 100; bip(520, 1300, .35, .07); cena.remove(item); item = null; }
       else if (item.position.z > 13) { cena.remove(item); item = null; }
     }
     if (tempoAviso > 0) { tempoAviso -= dt; if (tempoAviso <= 0) $('#achou').hidden = true; }
@@ -269,12 +343,13 @@
     if (estado === 'jogo') placar();
   }
   function ambiente(dt) {
-    for (const o of cenario) { o.position.z += 13 * dt; if (o.position.z > 18) { o.position.z -= 122; o.position.x = (Math.random() - .5) * 74; } }
+    for (const o of cenario) { o.position.z += 13 * dt; if (o.position.z > 18) { o.position.z -= TRECHO * TRECHOS; } }
     for (let i = cacos.length; i--;) { const k = cacos[i]; k.t -= dt; k.m.position.x += k.v[0] * dt; k.m.position.y += k.v[1] * dt; k.m.position.z += k.v[2] * dt; k.m.rotation.x += dt * 9; k.m.scale.setScalar(Math.max(.01, k.t / .6)); if (k.t <= 0) tirar(cacos, i); }
     if (tempoOnda > 0) { tempoOnda -= dt; onda.scale.setScalar(1 + (.7 - tempoOnda) * 60); if (tempoOnda <= 0) onda.visible = false; }
     if (trofeu.visible) {
       montagem += dt; trofeu.rotation.y += dt * .6;
       miniatura.children.forEach((g, n) => { const k = Math.min(1, Math.max(0, (montagem - .3 - n * .28) / .7)), f = (1 - k) ** 3; g.position.set(CENTRO[n][0] * 3 * f, 5 * f, CENTRO[n][1] * 2 * f); g.visible = k > 0; });
+      premio.visible = montagem > 5; premio.position.y = 2.5 + Math.sin(montagem * 1.5) * .15;
     }
     camera.position.x += (aviao.position.x * .18 - camera.position.x) * Math.min(1, dt * 4);
   }
@@ -302,14 +377,21 @@
     $('#ver-trofeu').hidden = !completo();
   }
   function abrirMenu() {
-    limpar(); estado = 'inicio'; fase = 0; trofeu.visible = false; montarCenario(0); montarMenu();
+    limpar(); estado = 'inicio'; fase = 0; trofeu.visible = false; montarCenario(0); montarMenu(); vestir('rmax');
     aviao.visible = true; aviao.rotation.z = 0; aviao.position.set(limite > 6 ? 5 : 1.5, 0, limite > 6 ? 0 : 5); mostrar('#inicio');
+  }
+  // O prêmio de quem vence tudo: voar com o stealth em qualquer fase
+  let stealth = false;
+  const escolhido = () => stealth && completo() ? 'r2' : FASES[fase].aviao;
+  function mostrarAviao() {
+    vestir(escolhido()); $('#preparo-aviao').textContent = `Avião: ${AVIOES[escolhido()]}.`;
+    $('#trocar').hidden = !completo(); $('#trocar').textContent = stealth ? 'Usar o avião da fase' : 'Usar o stealth R-2';
   }
   function preparar(n) {
     fase = n; const f = FASES[n]; montarCenario(n);
     $('#preparo-nome').textContent = `Fase ${n + 1}: ${f.nome}`; $('#preparo-texto').textContent = f.texto;
     $('#preparo-desafio').textContent = `Desafio: junte 3 peças do R-Max e vença o chefe ${f.chefe}. Arma: ${f.arma.charAt(0).toLowerCase() + f.arma.slice(1)}.`;
-    $('#reler').hidden = !feitas.has(n); mostrar('#preparo');
+    $('#reler').hidden = !feitas.has(n); mostrarAviao(); mostrar('#preparo');
   }
   function contarHistoria(venceu) {
     const f = FASES[fase]; estado = 'historia'; aviao.visible = false;
@@ -321,10 +403,10 @@
   }
   function mostrarTrofeu() {
     limpar(); aviao.visible = false; trofeu.visible = true; montagem = 0; cenario.forEach((o) => cena.remove(o)); cenario = []; estado = 'venceu'; const f = FASES[4]; cena.background.set(f.ceu); cena.fog.color.set(f.ceu); chao.material.color.set(f.chao);
-    $('#vitoria-texto').textContent = `Você venceu as ${FASES.length} fases, juntou as ${PECAS.length} peças e montou o R-Max dourado. Agora que conhece minha rota, que tal conversar?`; mostrar('#vitoria');
+    $('#vitoria-texto').textContent = `Você venceu as ${FASES.length} fases, juntou as ${PECAS.length} peças e montou o R-Max dourado. Prêmio liberado: o bombardeiro stealth R-2, para usar em qualquer fase. Agora que conhece minha rota, que tal conversar?`; mostrar('#vitoria');
   }
   function comecarFase(n) {
-    limpar(); fase = n; t = 0; nasce = 1.2; recarga = missil = 0; invulneravel = 1.5; carga = 0; vidas = VIDAS; pontos = 0;
+    limpar(); fase = n; vestir(escolhido()); t = 0; nasce = 1.2; recarga = missil = 0; invulneravel = 1.5; carga = 0; vidas = VIDAS; pontos = 0;
     recolhidas = aparicoes = 0; trofeu.visible = false; destino = null; aviao.visible = true; aviao.position.set(0, 0, fundo - 1); montarCenario(n); estado = 'jogo'; mostrar(null); placar();
   }
   function concluir() { limpar(); feitas.add(fase); guardar(); contarHistoria(true); }
@@ -372,6 +454,7 @@
 
   $('#comecar').onclick = () => { ligarAudio(); comecarFase(fase); };
   $('#tentar').onclick = $('#repetir').onclick = () => { ligarAudio(); comecarFase(fase); };
+  $('#trocar').onclick = () => { stealth = !stealth; mostrarAviao(); };
   $('#reler').onclick = () => contarHistoria(false);
   $('#ver-trofeu').onclick = $('#ir-trofeu').onclick = mostrarTrofeu;
   palco.querySelectorAll('.ir-menu').forEach((b) => { b.onclick = abrirMenu; });

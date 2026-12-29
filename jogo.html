@@ -39,13 +39,13 @@
     <button class="op" id="firewall" type="button" hidden>Firewall</button>
     <div class="capa" id="inicio"><div class="largura">
       <h1 tabindex="-1">Menu de missões</h1>
-      <p class="resumo" id="inicio-texto">Cada fase é uma parte da minha carreira. Escolha por onde começar, decole com o R-Max, vença o chefe e abra a história completa.</p>
+      <p class="resumo" id="inicio-texto">Cada fase é uma parte da minha carreira. Escolha por onde começar, decole, vença o chefe e abra a história completa.</p>
       <ol class="missoes" id="missoes"></ol>
       <div class="acoes"><button class="botao" id="ver-trofeu" type="button" hidden>Ver o troféu</button></div>
     </div></div>
     <div class="capa" id="preparo" hidden><div class="largura">
-      <h2 tabindex="-1" id="preparo-nome"></h2><p class="resumo" id="preparo-texto"></p><p class="resumo" id="preparo-desafio"></p>
-      <div class="acoes"><button class="botao" id="comecar" type="button">Decolar</button><button class="secundario" id="reler" type="button" hidden>Ler a história</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
+      <h2 tabindex="-1" id="preparo-nome"></h2><p class="resumo" id="preparo-texto"></p><p class="resumo" id="preparo-desafio"></p><p class="resumo" id="preparo-aviao" aria-live="polite"></p>
+      <div class="acoes"><button class="botao" id="comecar" type="button">Decolar</button><button class="secundario" id="trocar" type="button" hidden></button><button class="secundario" id="reler" type="button" hidden>Ler a história</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
     </div></div>
     <div class="capa" id="historia" hidden><div class="largura">
       <h2 tabindex="-1" id="historia-nome"></h2><p class="resumo" id="historia-aviso"></p>
@@ -72,7 +72,8 @@
         <div><dt>Teclado</dt><dd>Setas ou WASD para voar, espaço para atirar, X para usar o firewall e Esc para pausar.</dd></div>
         <div><dt>Mouse</dt><dd>Mova para voar e segure o botão para atirar.</dd></div>
         <div><dt>Celular</dt><dd>Arraste o dedo para voar. O avião atira enquanto você toca na tela.</dd></div>
-        <div><dt>Peças</dt><dd>São 15, da fuselagem às derivas, 3 por fase. Juntas, formam o R-Max dourado, o troféu. Passe pelos anéis dourados para recolher. Se uma escapar, o chefe da fase solta.</dd></div>
+        <div><dt>Peças</dt><dd>São 15, da fuselagem às derivas, 3 por fase. Juntas, formam o R-Max dourado, o troféu. Passe pelos anéis dourados para recolher. Cada uma devolve uma vida. Se uma escapar, o chefe da fase solta.</dd></div>
+        <div><dt>Aviões</dt><dd>Um diferente em cada fase. Quem vence as cinco libera o bombardeiro stealth R-2.</dd></div>
         <div><dt>Armas</dt><dd>Cada fase tem a sua: tiro simples, tiro duplo, tiro em leque, mísseis teleguiados e firewall.</dd></div>
       </dl>
     </section>
@@ -85,6 +86,6 @@
     </div>
   </footer>
   <script src="js/vendor/three.min.js?v=2"></script>
-  <script src="js/missao.js?v=3"></script>
+  <script src="js/missao.js?v=4"></script>
 </body>
 </html>
