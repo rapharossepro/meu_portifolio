@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raphael Del Rosse | Sistemas aeronáuticos, nuvem e segurança</title>
-  <meta name="description" content="Projetista trainee de sistemas aeronáuticos na DESAER, fundador da MCM Techno e certificado AWS, a caminho de cibersegurança e DevSecOps.">
-  <meta property="og:title" content="Raphael Del Rosse | Sistemas aeronáuticos, nuvem e segurança">
-  <meta property="og:description" content="Projetista trainee de sistemas aeronáuticos na DESAER, fundador da MCM Techno e certificado AWS, a caminho de cibersegurança e DevSecOps.">
+  <title>Raphael Del Rosse | Salve o mundo e abra meu portfólio</title>
+  <meta name="description" content="Portfólio de Raphael Del Rosse em forma de jogo de avião 3D: 5 fases sobre infraestrutura, AWS, DevOps, redes e cibersegurança.">
+  <meta property="og:title" content="Raphael Del Rosse | Salve o mundo e abra meu portfólio">
+  <meta property="og:description" content="Portfólio de Raphael Del Rosse em forma de jogo de avião 3D: 5 fases sobre infraestrutura, AWS, DevOps, redes e cibersegurança.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rapharossepro.github.io/meu_portifolio/">
   <meta property="og:image" content="https://rapharossepro.github.io/meu_portifolio/img/perfil.webp">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -19,71 +19,88 @@
     <nav class="largura" aria-label="Principal">
       <a class="marca" href="index.html">Raphael Del Rosse</a>
       <ul class="menu">
-        <li><a href="index.html" aria-current="page">Início</a></li>
-        <li><a href="sobre.html">Sobre</a></li>
-        <li><a href="projetos.html">Projetos</a></li>
-        <li><a href="jogo.html">Jogo</a></li>
-        <li><a href="contato.html">Contato</a></li>
+        <li><a href="index.html" aria-current="page">Missão</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <li><a href="recrutador.html">Recrutador</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="jogo" id="jogo" aria-label="Jogo: um voo pela minha carreira">
-    <canvas tabindex="-1" role="img" aria-label="Avião voando sobre uma paisagem com as etapas da carreira de Raphael"></canvas>
-    <div class="barra"><div class="largura barra-dentro">
-      <div class="aviso" id="aviso" role="status" hidden></div>
-      <div class="comandos"><span id="painel" hidden></span><button id="pausa" type="button" hidden>Pausar</button></div>
+  <section class="jogo missao" id="missao" aria-label="Missão 3D">
+    <canvas tabindex="-1" role="img" aria-label="Jogo de avião em 3D"></canvas>
+    <div class="placar" id="placar" hidden>
+      <div><strong id="fase"></strong><span id="vida-texto"></span><progress id="vida" max="1" value="1" aria-label="Sua vida"></progress><span id="nivel"></span><progress id="xp" max="1" value="0" aria-label="Experiência até o próximo nível"></progress><span id="dados"></span></div>
+      <div class="opcoes"><button class="op" id="som" type="button">Som ligado</button><button class="op" id="pausa" type="button">Pausar</button></div>
+    </div>
+    <div class="chefe" id="chefe" hidden><span id="chefe-nome"></span><progress id="chefe-vida" max="1" value="1" aria-label="Vida do chefe"></progress></div>
+    <div class="chefe" id="achou" role="status" hidden></div>
+    <div class="memoria" id="memoria" role="status" hidden><strong>Da minha história</strong><span id="memoria-texto"></span></div>
+    <div class="alerta" id="alerta" role="alert" hidden>Laser inimigo! Saia da linha vermelha</div>
+    <div class="habilidades" id="habilidades" hidden><button class="op" id="laser" type="button" hidden></button><button class="op" id="refletor" type="button" hidden></button><button class="op" id="choque" type="button"></button><button class="op" id="bomba" type="button"></button></div>
+    <div class="capa" id="inicio"><div class="largura">
+      <h1 tabindex="-1">O mundo caiu em produção</h1>
+      <p class="resumo" id="inicio-texto">Bem-vindo! Você veio ver meu portfólio, mas um Ransomware chegou antes, trancou tudo e fugiu com a chave. Numa sexta-feira, às 17h59. O suporte já tentou desligar e ligar de novo. Só sobrou você e um avião.</p>
+      <div class="acoes"><button class="botao" id="comecar" type="button">Salvar o mundo</button><button class="secundario" id="continuar" type="button" hidden></button><a class="secundario" href="recrutador.html">Sem tempo? Modo recrutador</a></div>
+      <p class="assina">Raphael Del Rosse, projetista trainee na DESAER e fundador da MCM Techno</p>
     </div></div>
-    <div class="capa" id="capa"><div class="largura">
-      <h1>Raphael<br>Del Rosse</h1>
-      <p class="resumo">Da bancada de eletrônica aos sistemas aeronáuticos. Pilote o avião e conheça minha rota.</p>
-      <div class="acoes"><button class="botao" id="decolar" type="button">Decolar</button><a class="secundario" href="recrutador.html">Sem tempo? Modo recrutador</a></div>
+    <div class="capa" id="briefing" hidden><div class="largura">
+      <h2 tabindex="-1">Sua missão</h2>
+      <div class="blocos">
+        <div><h3>Objetivo</h3><p>Recupere os 5 trechos do meu portfólio. Cada fase vencida destranca um.</p></div>
+        <div><h3>Desafio</h3><p>São 10 aviões, 5 naves alienígenas e muita criatura. Cada fase é mais difícil que a anterior.</p></div>
+        <div><h3>Como jogar</h3><p class="so-teclado">Setas ou mouse para voar, espaço ou clique para atirar. V laser, C escudo, X onda de choque e B bomba.</p><p class="so-toque">Arraste o dedo para voar. O avião atira sozinho enquanto você toca, e os poderes ficam nos botões.</p></div>
+        <div><h3>Evolua</h3><p>Pegue os cristais verdes para subir de nível e ganhar vida, dano e velocidade. A cada nível e a cada chefe, escolha 1 entre 3 poderes.</p></div>
+        <div><h3>Por que jogar</h3><p>Porque cada fase conta um pedaço da minha história, e isso é bem mais divertido que ler um currículo.</p></div>
+      </div>
+      <div class="acoes"><button class="botao" id="decolar" type="button">Aceitar a missão</button></div>
     </div></div>
-    <div class="capa" id="fim" hidden><div class="largura">
-      <h2 tabindex="-1">Próximo destino à vista</h2>
-      <p class="resumo"><span id="resultado"></span> Agora que você conhece a rota, que tal conversar?</p>
-      <div class="acoes"><a class="botao" href="contato.html">Falar comigo</a><a class="secundario" href="jogo.html">Jogar a missão 3D</a><button class="secundario" id="de-novo" type="button">Voar de novo</button></div>
+    <div class="capa" id="menu" hidden><div class="largura">
+      <h2 tabindex="-1">Menu de missões</h2><p class="resumo">Escolha por onde começar. Quem entra numa fase avançada já decola com nível e poderes extras.</p><p class="resumo premio" id="progresso"></p>
+      <ol class="missoes" id="missoes"></ol>
+      <div class="acoes"><button class="botao" id="ver-trofeu" type="button" hidden>Ver o troféu</button><a class="secundario" href="recrutador.html">Sem tempo? Modo recrutador</a></div>
+    </div></div>
+    <div class="capa" id="historia" hidden><div class="largura">
+      <h2 tabindex="-1" id="historia-titulo"></h2><p class="resumo" id="historia-texto"></p><p class="resumo premio" id="historia-premio"></p><p class="resumo" id="historia-aviao" aria-live="polite"></p>
+      <div class="acoes"><button class="botao" id="voar" type="button">Decolar</button><button class="secundario" id="trocar" type="button" hidden></button><button class="secundario" id="reler" type="button" hidden>Ler este trecho</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
+    </div></div>
+    <div class="capa" id="escolha" hidden><div class="largura">
+      <h2 tabindex="-1" id="escolha-titulo">Escolha um poder</h2><p class="resumo" id="escolha-texto"></p>
+      <div class="opcoes-poder" id="opcoes"></div>
+    </div></div>
+    <div class="capa" id="poder" hidden><div class="largura">
+      <h2 tabindex="-1" id="poder-nome"></h2><p class="resumo" id="poder-texto"></p>
+      <div class="capitulos" id="capitulos"></div><p class="resumo" id="poder-peca"></p>
+      <div class="acoes"><button class="botao" id="proxima" type="button">Ir para a próxima fase</button><button class="botao" id="ir-trofeu" type="button" hidden>Ver o troféu</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
+    </div></div>
+    <div class="capa" id="descanso" hidden><div class="largura">
+      <h2 tabindex="-1">Jogo pausado</h2><p class="resumo" id="descanso-texto"></p><div class="acoes"><button class="botao" id="voltar" type="button">Continuar</button><button class="secundario ir-menu" type="button">Menu de missões</button><a class="secundario" href="recrutador.html">Modo recrutador</a></div>
+    </div></div>
+    <div class="capa" id="derrota" hidden><div class="largura">
+      <h2 tabindex="-1">O avião caiu</h2><p class="resumo" id="derrota-texto"></p>
+      <div class="acoes"><button class="botao" id="tentar" type="button">Tentar de novo</button><button class="secundario ir-menu" type="button">Menu de missões</button></div>
+    </div></div>
+    <div class="capa" id="vitoria" hidden><div class="largura">
+      <h2 tabindex="-1">Mundo salvo</h2><p class="resumo" id="vitoria-texto"></p>
+      <div class="acoes"><a class="botao" href="portfolio.html">Abrir o portfólio completo</a><button class="secundario ir-menu" type="button">Menu de missões</button><button class="secundario" id="repetir" type="button">Zerar meus poderes</button></div>
     </div></div>
   </section>
 
   <main id="conteudo" class="largura">
-    <section class="abertura apresenta" id="sobre-mim">
-      <div>
-        <h2>Prazer, Raphael</h2>
-        <p class="resumo">Sou projetista trainee na DESAER e fundador da MCM Techno.</p>
-        <p class="cargo">Gosto de entender como as coisas funcionam por dentro, de um circuito a um avião.</p>
-        <div class="acoes">
-          <a class="botao" href="projetos.html">Ver projetos</a>
-          <a href="contato.html">Falar comigo</a>
-        </div>
-      </div>
-      <img src="img/perfil.webp" width="800" height="925" alt="Raphael Del Rosse sorrindo, de blazer escuro e camisa clara">
-    </section>
-
-    <section class="rota" aria-labelledby="rota-titulo">
-      <h2 id="rota-titulo">Minha rota</h2>
-      <div class="rota-area">
-        <svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 230 200 185 400 130 600 70"/>
-          <path class="previsto" d="M600 70 800 15"/>
-        </svg>
-        <ol>
-          <li style="--y:230px"><h3>Eletrônica</h3><p>Formação na FAETEC Henrique Lage</p></li>
-          <li style="--y:185px"><h3>Redes e suporte</h3><p>TI da Secretaria de Educação de Maricá</p></li>
-          <li style="--y:130px"><h3>Nuvem</h3><p>Certificação AWS Cloud Practitioner</p></li>
-          <li style="--y:70px"><h3>Aeronáutica</h3><p>Projeto de sistemas na DESAER</p></li>
-          <li style="--y:15px"><h3>Cibersegurança</h3><p>Próximo destino, com DevSecOps e infraestrutura</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="secao" aria-labelledby="hoje">
-      <h2 id="hoje">O que faço hoje</h2>
+    <section class="secao" aria-labelledby="como">
+      <h2 id="como">Como jogar</h2>
       <dl class="ficha">
-        <div><dt>DESAER</dt><dd>Projetista trainee na área de sistemas aeronáuticos.</dd></div>
-        <div><dt>MCM Techno</dt><dd>Fundador e diretor de processos de uma cooperativa de tecnologia, engenharia e arquitetura.</dd></div>
-        <div><dt>Universidade de Vassouras</dt><dd>5º período de Análise e Desenvolvimento de Sistemas, como bolsista do Passaporte Universitário.</dd></div>
-        <div><dt>Ferramentas</dt><dd>Python, AWS, Docker, Terraform, Ansible, inteligência artificial, HTML e CSS.</dd></div>
+        <div><dt>Teclado</dt><dd>Setas ou WASD para voar, espaço para atirar e Esc para pausar. V liga o laser, C liga o escudo refletor, X solta a onda de choque e B solta a bomba.</dd></div>
+        <div><dt>Mouse</dt><dd>Mova para voar e segure o botão para atirar.</dd></div>
+        <div><dt>Celular</dt><dd>Arraste o dedo para voar. O avião atira enquanto você toca na tela, e os poderes que você ativa ficam nos botões.</dd></div>
+        <div><dt>Fases</dt><dd>São 5, cada uma com 2 mini chefes e 1 chefe final 20 vezes mais forte: 10 vezes a vida e o dobro da cadência. Os chefes também criam criaturas, e muitos usam laser: ao ouvir a sirene, saia da linha vermelha. O laser de um chefe final acaba com você em menos de 2 segundos. Se você cair, volta no mesmo trecho ou direto no chefe, e o chefe final perde 12% da vida a cada queda.</dd></div>
+        <div><dt>Experiência</dt><dd>Cada criatura solta um cristal verde. Voe perto para recolher. Chefes soltam muito mais: quanto mais avançada a fase, maior o prêmio, e o chefe final dá 5 vezes a EXP de um mini chefe. A cada nível, o jogo para e você escolhe 1 entre 3 poderes. Subir de nível também aumenta sua vida, seu dano e sua velocidade. Uma vez por trecho passa um anel com dois cristais, que dobra a EXP por 30 segundos.</dd></div>
+        <div><dt>Poderes</dt><dd>Cada chefe vencido, mini ou final, também oferece 3 poderes sorteados, e você escolhe 1 para sempre. Eles se somam e funcionam sozinhos, todos ao mesmo tempo. O tiro múltiplo chega a 5 tiros.</dd></div>
+        <div><dt>Último chefe</dt><dd>O Ransomware é blindado. A cada 7 segundos ele abre o núcleo e ataca por 5 segundos. Só o centro dele, nessa hora, sofre dano. Guarde o laser e a bomba para esse momento.</dd></div>
+        <div><dt>Peças e aviões</dt><dd>Cada fase tem seu avião, e cada chefe final solta 3 peças do R-Max. As 15 juntas viram o troféu e liberam o R-Max para qualquer fase.</dd></div>
+        <div><dt>Laser</dt><dd>Dura 20 segundos e recarrega em 5 minutos. Guarde para um chefe final. Se ele também estiver atirando laser, alinhe o avião: os dois feixes batem de frente e ninguém se machuca.</dd></div>
+        <div><dt>Escudo refletor</dt><dd>Por 50 segundos nada te atinge, e os tiros voltam para os inimigos. Recarrega em 3 minutos, ou 2 no segundo nível.</dd></div>
+        <div><dt>Onda de choque</dt><dd>Apaga todos os tiros inimigos por onde passa, sem ferir ninguém. Você começa com uma, e as outras caem das criaturas.</dd></div>
+        <div><dt>Bomba atômica</dt><dd>Elimina as criaturas, apaga os tiros e o laser inimigo e tira 30% da vida de um mini chefe, ou 10% da vida de um chefe final. Só vem da criatura dourada, que às vezes solta duas.</dd></div>
       </dl>
     </section>
   </main>
@@ -94,6 +111,7 @@
       <span>Maricá, RJ</span>
     </div>
   </footer>
-  <script src="js/jogo.js?v=2"></script>
+  <script src="js/vendor/three.min.js?v=13"></script>
+  <script src="js/missao.js?v=13"></script>
 </body>
 </html>

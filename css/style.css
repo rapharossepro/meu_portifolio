@@ -153,14 +153,67 @@ p { max-width: 62ch; }
 .chefe progress::-webkit-progress-bar { background: var(--linha); }
 .chefe progress::-webkit-progress-value { background: var(--destaque-claro); }
 .chefe progress::-moz-progress-bar { background: var(--destaque-claro); }
-#firewall { position: absolute; right: 1rem; bottom: 1.25rem; }
+.habilidades { position: absolute; right: 1rem; bottom: 1.25rem; display: flex; gap: .5rem; pointer-events: none; }
 .missao .capa { background: rgb(11 18 38 / .8); }
 .missao #vitoria { background: linear-gradient(90deg, rgb(11 18 38 / .85) 30%, transparent 65%); }
 .missao .capa h1, .missao .capa h2 { font-size: clamp(2.75rem, 7vw, 5rem); outline: none; }
 .missao .capa .resumo { max-width: 46ch; font-size: 1.25rem; margin-top: 1rem; }
 @media (max-width: 800px) { .missao canvas { height: max(500px, 100dvh - 125px); } .placar { top: .6rem; left: .6rem; right: .6rem; gap: .5rem; font-size: 1rem; } .missao button.op { padding: .45rem .6rem; font-size: .95rem; }
-  .chefe { top: auto; bottom: 1rem; left: .6rem; translate: none; width: calc(100% - 11.5rem); font-size: 1rem; } #firewall { right: .6rem; bottom: 1.25rem; }
+  .chefe { top: 3.6rem; left: auto; right: .6rem; translate: none; width: 50%; font-size: .95rem; line-height: 1.3; } .placar > div:first-child { max-width: 46%; font-size: .9rem; padding: .4rem .6rem; } .habilidades { left: .6rem; right: .6rem; bottom: .75rem; gap: .35rem; } .habilidades .op { flex: 1; min-height: 44px; } .missao .habilidades button.op { padding: .4rem .2rem; font-size: .85rem; }
   .missao #vitoria { align-items: flex-end; padding-bottom: 1.25rem; background: linear-gradient(0deg, rgb(11 18 38 / .95) 42%, transparent 54%); } }
+.opcoes-poder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.opcao { display: flex; flex-direction: column; gap: .4rem; text-align: left; font: inherit; line-height: 1.4; color: var(--suave); background: var(--painel); border: 2px solid var(--linha); padding: 1.25rem; cursor: pointer; }
+.opcao strong { color: var(--texto); font-size: 1.35rem; line-height: 1.2; }
+.opcao:hover, .opcao:focus-visible { border-color: var(--destaque); }
+@media (max-width: 800px) { .opcoes-poder { grid-template-columns: 1fr; gap: .6rem; margin-top: 1rem; } .opcao { padding: .7rem .9rem; gap: .1rem; font-size: 1rem; } .opcao strong { font-size: 1.2rem; } }
+.chefe.aberto { outline: 3px solid #ffe14d; color: #ffe14d; }
+.chefe.aberto progress::-webkit-progress-value { background: #ffe14d; }
+.chefe.aberto progress::-moz-progress-bar { background: #ffe14d; }
+#nivel { color: #8dff6a; }
+#xp { display: block; width: 100%; height: 7px; margin: .15rem 0 .3rem; appearance: none; border: 0; background: var(--linha); }
+#xp::-webkit-progress-bar { background: var(--linha); }
+#xp::-webkit-progress-value { background: #8dff6a; }
+#xp::-moz-progress-bar { background: #8dff6a; }
+.alerta { position: absolute; left: 50%; top: 34%; translate: -50%; width: max-content; max-width: calc(100% - 2rem); background: #a4161a; color: #fff; font-weight: 600; font-size: 1.25rem; line-height: 1.3; text-align: center; padding: .6rem 1.2rem; pointer-events: none; }
+
+/* Missão: abertura e história */
+.missao .capa { overflow-y: auto; }
+.missao .capa > .largura { margin-block: auto; padding-block: 1.25rem; }
+.missao #inicio { background: linear-gradient(90deg, rgb(11 18 38 / .92) 35%, rgb(11 18 38 / .45)); }
+.missao #inicio h1 { font-size: clamp(3rem, 9vw, 6.5rem); }
+.assina { color: var(--suave); font-size: 1rem; margin-top: 2rem; }
+.premio { color: #8dff6a; }
+.blocos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
+.blocos p { color: var(--suave); font-size: 1.05rem; line-height: 1.45; margin-top: .2rem; }
+.so-toque { display: none; }
+@media (hover: none) { .so-toque { display: block; } .so-teclado { display: none; } }
+.memoria { position: absolute; left: 1rem; bottom: 1.25rem; max-width: 360px; background: var(--fundo); border-left: 5px solid #8dff6a; padding: .7rem 1rem; font-size: 1.05rem; line-height: 1.4; pointer-events: none; }
+.memoria strong { display: block; color: #8dff6a; font-size: .95rem; }
+@media (max-width: 800px) {
+  .memoria { left: auto; right: .6rem; bottom: auto; top: 8.4rem; width: 50%; font-size: .9rem; line-height: 1.3; padding: .45rem .65rem; }
+  .blocos { gap: .7rem; margin-top: .9rem; } .blocos p { font-size: 1rem; line-height: 1.35; margin-top: 0; } .blocos h3 { font-size: 1.1rem; }
+  .missao .capa .acoes { margin-top: 1.25rem; } .assina { margin-top: 1rem; }
+}
+
+/* Portfólio por trechos */
+.trecho { padding-top: 5rem; }
+.trecho .conteudo > p { margin-top: 1.25rem; }
+.trecho.trancado { opacity: 1; }
+.trecho.trancado h2 { color: var(--suave); }
+.cadeado { margin-top: 1.25rem; padding: 1.25rem; border: 2px dashed var(--linha); color: var(--suave); max-width: none; }
+.trecho .projeto h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.apresenta h1 { font-size: clamp(3.25rem, 9vw, 6.5rem); line-height: .92; }
+
+/* Barra de vida: cresce com o nível */
+#vida { display: block; height: 14px; margin: .15rem 0 .35rem; max-width: 100%; appearance: none; border: 0; background: #40161c; transition: width .4s; }
+#vida::-webkit-progress-bar { background: #40161c; }
+#vida::-webkit-progress-value { background: #2fbf5b; }
+#vida::-moz-progress-bar { background: #2fbf5b; }
+#vida.media::-webkit-progress-value { background: #f0b429; }
+#vida.media::-moz-progress-bar { background: #f0b429; }
+#vida.baixa::-webkit-progress-value { background: #e5383b; }
+#vida.baixa::-moz-progress-bar { background: #e5383b; }
+#vida-texto { font-weight: 600; }
 
 /* Menu de missões e histórias */
 .missao .capa { overflow-y: auto; }
@@ -198,3 +251,9 @@ p { max-width: 62ch; }
   .curriculo .ficha > div { grid-template-columns: 110pt 1fr; gap: 0 12pt; padding-block: 4.5pt; break-inside: avoid; }
   .ficha dd h3 { margin-bottom: 0; }
 }
+
+/* Celular: topo em uma linha, aviso abaixo do painel e troféu acima do texto */
+@media (max-width: 480px) { .topo .largura { flex-wrap: nowrap; gap: .75rem; } .topo a { font-size: .95rem; } .marca { white-space: nowrap; } .menu { gap: .7rem; } }
+@media (max-width: 800px) { .missao #vitoria h2 { font-size: 2.4rem; } .missao #vitoria .resumo { font-size: 1.05rem; margin-top: .5rem; } #achou { top: 3.6rem; } }
+#chefe:not([hidden]) ~ #achou { top: 5.6rem; }
+@media (max-width: 800px) { #chefe:not([hidden]) ~ #achou { top: 8.4rem; } }
