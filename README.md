@@ -24,7 +24,7 @@ O mundo caiu em produção. Um Ransomware trancou meu portfólio e fugiu com a c
 - **Fases:** cada uma tem 3 trechos, com hordas em formação, 2 mini chefes e 1 chefe final. A dificuldade sobe a cada fase.
 - **Níveis:** os inimigos soltam cristais de experiência. Subir de nível aumenta a vida, o dano e a velocidade.
 - **Poderes:** a cada nível e a cada chefe, o jogador escolhe 1 entre 3 poderes sorteados. Eles se somam.
-- **Lasers:** o jogador pode liberar um laser de 20 segundos, e muitos chefes também têm o deles, sempre com sirene antes. Se os dois feixes se alinham, batem de frente e ninguém se machuca.
+- **Lasers:** o jogador pode liberar um laser de 10 segundos, que recarrega em 50, e muitos chefes também têm o deles, sempre com sirene antes. Se os dois feixes se alinham, batem de frente e ninguém se machuca.
 - **Último chefe:** o Ransomware só sofre dano quando abre o núcleo para atacar.
 - **Aviões:** um por fase: quatro caças e, na última, um bombardeiro stealth. Os chefes finais soltam as 15 peças do R-Max, que viram o troféu e liberam esse caça para qualquer fase.
 - **Progresso:** fica salvo no navegador de quem joga.

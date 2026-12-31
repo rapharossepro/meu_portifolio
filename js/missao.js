@@ -55,11 +55,10 @@
   // Poderes definitivos: cada chefe vencido e cada nível sorteiam 3 para o jogador escolher 1. [nome, tipo, texto por nível]
   const AVIOES = { r21: 'R-21, inspirado nos MiG de asa delta', r29: 'R-29, inspirado nos MiG de dois motores', r16: 'R-16, inspirado nos caças leves de um motor', r22: 'R-22, inspirado no F-22', rmax: 'R-Max, o prêmio de quem venceu tudo', r2: 'R-2, bombardeiro stealth em forma de asa' };
   const PODERES = {
-    multi: ['Tiro múltiplo', 'Ataque', ['Dispara 2 tiros de cada vez.', 'Dispara 3 tiros de cada vez.', 'Dispara 4 tiros de cada vez.', 'Dispara 5 tiros de cada vez.']],
+    multi: ['Tiro múltiplo', 'Ataque', ['Tiro duplo: 2 tiros retos de cada vez.', 'Tiro triplo: 3 tiros retos de cada vez.', 'Tiro quádruplo: 4 tiros retos de cada vez.', 'O tiro vira um leque: 6 tiros que abrem para os lados e cobrem muito mais espaço.']],
     dano: ['Munição pesada', 'Ataque', Array(5).fill('Tiros e mísseis causam mais 20% de dano.')],
-    leque: ['Tiro em leque', 'Ataque', ['Dois tiros extras abrem para os lados.']],
     missil: ['Míssil triplo', 'Ataque', ['Três mísseis saem do bico, cada um atrás de um inimigo. Um deles derruba os mísseis que vêm na sua direção.', 'Os mísseis saem com o dobro da frequência.']],
-    laser: ['Laser contínuo', 'Ataque', ['Um feixe que atravessa tudo por 20 segundos. Você ativa quando quiser, e ele recarrega em 5 minutos.']],
+    laser: ['Laser contínuo', 'Ataque', ['Um feixe que atravessa tudo por 10 segundos. Você ativa quando quiser, e ele recarrega em 50 segundos.']],
     cadencia: ['Tiro rápido', 'Ataque', ['Atira 25% mais rápido.', 'Atira 50% mais rápido que no início.', 'Atira 75% mais rápido que no início.']],
     bumerangue: ['Tiro bumerangue', 'Ataque', ['Acerta um alvo, pula para outros 2 e volta para o avião.', 'Acerta até 5 alvos antes de voltar.']],
     drone: ['Drone de apoio', 'Ataque', ['Um drone voa ao seu lado e atira junto.', 'Um segundo drone cobre o outro lado.']],
@@ -77,12 +76,14 @@ escudo: ['Escudo refletor', 'Defesa', ['Por 50 segundos nada te atinge, e os tir
   // Três peças por fase, na ordem em que aparecem. Juntas, formam o troféu
   const PECAS = ['Fuselagem', 'Bico', 'Cabine', 'Entradas de ar', 'Asa esquerda', 'Asa direita', 'Canard esquerdo', 'Canard direito', 'Elevons',
     'Motor esquerdo', 'Motor direito', 'Bocais de escape', 'Míssil esquerdo', 'Míssil direito', 'Derivas'];
+  // O leque do nível 5 do tiro múltiplo: posição de saída e quanto cada tiro abre para o lado
+  const LEQUE = [[-.25, 0], [.25, 0], [-.75, -3.5], [.75, 3.5], [-1.3, -10], [1.3, 10]];
   const POR_FASE = 3;
   // Ajustes de dificuldade
   // Uma coluna por fase, da 1 à 5
   const DIF = {
     criaturaVida: [1, 2, 5, 9, 14], criaturaVel: [11, 13.5, 16, 18.5, 21], nascer: [1.1, .8, .62, .5, .4], hordas: [4, 5, 7, 9, 11], tamanho: [2, 2, 3, 3, 4],
-    miniVida: [1.4, 3.5, 7.5, 13.5, 24], finalVida: [.95, 1.8, 3.5, 7, 5.6], cadencia: [.65, .8, 1.05, 1.5, 1.95], tiroVel: [1, 1.12, 1.28, 1.5, 1.68],
+    miniVida: [1.4, 3.5, 7.5, 13.5, 24], finalVida: [.95, 1.8, 3.5, 7, 5.6], cadencia: [.65, .8, 1.05, 1.5, 1.95], tiroVel: [1.3, 1.46, 1.66, 1.95, 2.18],
     hordaAtira: [0, 3.4, 2.2, 1.6, 1.1], // segundos entre tiros de cada horda; 0 não atira
   };
   const LASER_CHEFE = { aviso: 1.5, dura: [1.2, 1.5, 1.8, 2.1, 2.5], varre: [0, 0, 1.5, 2.6, 3.6], mini: 14, final: [12, 11, 10, 9, 8] }; // segundos de sirene, duração e velocidade com que o feixe anda por fase, e de quantos em quantos segundos o laser volta
@@ -92,7 +93,7 @@ escudo: ['Escudo refletor', 'Defesa', ['Por 50 segundos nada te atinge, e os tir
   const GOLPE = [14, 27, 46, 72, 100];                   // dano de um tiro inimigo em cada fase
   const LASER_FINAL = .3, LASER_MINI = .1;               // parte da vida máxima que o laser de um chefe tira a cada 0,4 segundo
   const CARGA = 35;              // abates para acender a barreira de fogo
-  const ESPERA_LASER = 300, DANO_LASER = 32;
+  const DURA_LASER = 10, RECARGA_LASER = 50, DANO_LASER = 32; // segundos ligado e segundos de recarga depois que ele apaga
   const TEMPO_ESCUDO = 50, ESPERA_ESCUDO = [180, 120]; // por nível, em segundos
   const DROP = .045, DROP_DUPLO = .25;                 // chance de item e chance de vir em dobro
   const RESISTENCIA = 1.4;       // multiplica a vida dos mini chefes
@@ -100,6 +101,7 @@ escudo: ['Escudo refletor', 'Defesa', ['Por 50 segundos nada te atinge, e os tir
   const NUCLEO = { fechado: 7, aberto: 5, laser: 1.5, bomba: .25 }; // último chefe: segundos de cada estado, bônus do laser e parte da vida que a bomba tira
   const XP = { atirador: 3, guardiao: 15, mini: 12, final: 60 }, META_XP = (n) => 30 + n * 40; // experiência (as outras criaturas dão 1; a dos chefes é multiplicada pela fase) e quanto falta para cada nível
   const REFORCO = { nivel: [1, 5, 8, 12, 16], poderes: [0, 6, 12, 19, 26] }; // mínimo que o jogador recebe ao escolher cada fase no menu
+  const TIRO_VEL = 40; // velocidade do tiro do jogador
   const MISSIL = { nosso: 23, deles: 18 }; // velocidades: o nosso é mais rápido, para alcançar o deles
   const MAX_CRIATURAS = 70;
 
@@ -412,7 +414,7 @@ escudo: ['Escudo refletor', 'Defesa', ['Por 50 segundos nada te atinge, e os tir
   }
 
   // Tiros. Todo inimigo mira em alvoDe(): se houver flares no ar, ele vai atrás deles
-  function atirar(x, vx, dano = 1) { tiros.push({ m: peca(cena, geo('Box', .13, .13, .95), mat('#fff0b8', 1), x, 0, aviao.position.z - 1.8), vx, dano: dano * (1 + .2 * (poderes.dano || 0)) * forcaNivel() }); }
+  function atirar(x, vx, dano = 1) { tiros.push({ m: peca(cena, geo('Box', .13, .13, .95), mat('#fff0b8', 1), x, 0, aviao.position.z - 1.8, 0, -Math.atan(vx / TIRO_VEL), 0), vx, dano: dano * (1 + .2 * (poderes.dano || 0)) * forcaNivel() }); }
   function alvoDe(q) { let a = aviao.position, d = Infinity; for (const f of flares) { const k = Math.hypot(f.m.position.x - q.x, f.m.position.z - q.z); if (k < d) { d = k; a = f.m.position; } } return a; }
   const rastro = vidro('#ff2d2d', .4);
   // Tiro inimigo: igual ao do jogador, só que vermelho e com rastro
@@ -473,7 +475,7 @@ escudo: ['Escudo refletor', 'Defesa', ['Por 50 segundos nada te atinge, e os tir
   }
 
   // Poderes ativados pelo jogador
-  function usarLaser() { if (estado !== 'jogo' || !poderes.laser || esperaLaser > 0) return; esperaLaser = ESPERA_LASER; laser = 20; bip(200, 1400, .6, .08, 'sawtooth'); }
+  function usarLaser() { if (estado !== 'jogo' || !poderes.laser || esperaLaser > 0) return; esperaLaser = DURA_LASER + RECARGA_LASER; laser = DURA_LASER; bip(200, 1400, .6, .08, 'sawtooth'); }
   function usarEscudo() { if (estado !== 'jogo' || !poderes.escudo || esperaEscudo > 0) return; esperaEscudo = ESPERA_ESCUDO[poderes.escudo - 1]; refletor = TEMPO_ESCUDO; bip(300, 1100, .6, .08, 'triangle'); }
   function usarFlares() {
     if (!estoque.flares || esperaFlare > 0) return; estoque.flares--; esperaFlare = 7; bip(1200, 300, .4, .05);
@@ -656,9 +658,8 @@ escudo: ['Escudo refletor', 'Defesa', ['Por 50 segundos nada te atinge, e os tir
     if (estoque.flares && esperaFlare <= 0 && !flares.length) { const perigo = (q, d) => q.z < p.z && Math.hypot(q.x - p.x, q.z - p.z) < d; if (tirosInimigos.some((k) => k.guia && perigo(k.m.position, 14)) || [...tirosInimigos, ...inimigos].filter((k) => perigo(k.m.position, 11)).length >= 4) usarFlares(); }
     // Armas
     if ((atirando || teclas.tiro) && recarga <= 0) {
-      recarga = .15 / (1 + .25 * (poderes.cadencia || 0)); bip(900, 420, .06, .018); const n = 1 + (poderes.multi || 0); for (let i = 0; i < n; i++) atirar(p.x + (i - (n - 1) / 2) * .5, 0);
+      recarga = .15 / (1 + .25 * (poderes.cadencia || 0)); bip(900, 420, .06, .018); const n = 1 + (poderes.multi || 0); if (n > 4) for (const [x, abre] of LEQUE) atirar(p.x + x, abre); else for (let i = 0; i < n; i++) atirar(p.x + (i - (n - 1) / 2) * .5, 0);
       for (let i = 0; i < (poderes.drone || 0); i++) atirar(p.x + drones[i].lado * 3.4, 0, .5);
-      if (poderes.leque) { atirar(p.x - 1.3, -8, .6); atirar(p.x + 1.3, 8, .6); }
     }
     const perto = () => [...inimigos, ...(chefe ? [chefe] : [])].filter((e) => e.m.position.z > -40 && e.m.position.z < p.z - 1).sort((a, b) => b.m.position.z - a.m.position.z);
     if (poderes.missil && missil <= 0) { const a = perto(), ameaca = tirosInimigos.filter((k) => k.guia).sort((x, y) => y.m.position.z - x.m.position.z)[0]; if (a.length || ameaca) { missil = poderes.missil > 1 ? .85 : 1.7; for (let i = 0; i < 3; i++) tiros.push({ m: peca(cena, geo('Cone', .2, .95, 6), mat('#7fe0b0', 1), p.x, 0, p.z - 2, -Math.PI / 2), ang: (i - 1) * .55, dano: 3 * (1 + .2 * (poderes.dano || 0)) * forcaNivel(), guia: true, alvo: i === 0 && ameaca ? ameaca : a[i % a.length], cacaMissil: i === 0 && !!ameaca, t: 0 }); } }
@@ -692,7 +693,7 @@ escudo: ['Escudo refletor', 'Defesa', ['Por 50 segundos nada te atinge, e os tir
         s.t += dt; if (s.alvo !== chefe && !inimigos.includes(s.alvo) && !(s.cacaMissil && tirosInimigos.includes(s.alvo))) { const usados = tiros.filter((k) => k.guia && !k.refletido && k !== s).map((k) => k.alvo), a = perto(); s.alvo = a.find((e) => !usados.includes(e)) || a[0]; }
         if (s.alvo) { const quer = Math.atan2(s.alvo.m.position.x - q.x, q.z - s.alvo.m.position.z), dif = Math.atan2(Math.sin(quer - s.ang), Math.cos(quer - s.ang)); s.ang += prender(dif, -5 * dt, 5 * dt); }
         q.x += Math.sin(s.ang) * MISSIL.nosso * dt; q.z -= Math.cos(s.ang) * MISSIL.nosso * dt; s.m.rotation.z = -s.ang; acabou = s.t > 4;
-      } else { q.x += s.vx * dt; q.z -= 40 * dt; }
+      } else { q.x += s.vx * dt; q.z -= TIRO_VEL * dt; }
       acabou ||= q.z < -52;
       for (let j = inimigos.length; !acabou && j--;) { const e = inimigos[j], a = e.m.position, h = e.tipo === 'guardiao' ? 1.9 : 1.05; if (Math.abs(a.x - q.x) < h && Math.abs(a.z - q.z) < h + .1) { if (s.furou === e) continue; acabou = s.guia || !poderes.perfura || !!s.furou; s.furou = e; ferir(e, s.dano); if (e.vida <= 0) abater(j); } }
       if (!acabou && (!s.guia || s.cacaMissil)) for (let j = tirosInimigos.length; !acabou && j--;) { const k = tirosInimigos[j]; if (k.guia && Math.hypot(k.m.position.x - q.x, k.m.position.z - q.z) < (s.cacaMissil ? 1.5 : .9)) { acabou = true; explodir(k.m.position, '#ff9f43', 5); tirar(tirosInimigos, j); } }
@@ -870,7 +871,7 @@ escudo: ['Escudo refletor', 'Defesa', ['Por 50 segundos nada te atinge, e os tir
 
   try {
     for (const n of JSON.parse(localStorage.getItem('missao-feitas')) || []) if (FASES[n]) feitas.add(n);
-    const g = JSON.parse(localStorage.getItem('missao-progresso') || '{}'), p = {}; for (const k of Object.keys(PODERES)) { const n = Math.floor(+g.poderes?.[k]) || 0; if (n > 0) p[k] = Math.min(n, PODERES[k][2].length); }
+    const g = JSON.parse(localStorage.getItem('missao-progresso') || '{}'), p = {}; if (g.poderes?.leque) g.poderes.multi = (+g.poderes.multi || 0) + 1; for (const k of Object.keys(PODERES)) { const n = Math.floor(+g.poderes?.[k]) || 0; if (n > 0) p[k] = Math.min(n, PODERES[k][2].length); }
     const n = prender(Math.floor(+g.nivel) || 1, 1, 99); novo(p, n, prender(+g.xp || 0, 0, META_XP(n) - 1));
   } catch { novo(); }
   if (feitas.size) { $('#continuar').hidden = false; $('#continuar').textContent = 'Continuar a missão'; }
