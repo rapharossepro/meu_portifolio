@@ -30,7 +30,7 @@
         ['Bootcamp DevOps, Escola Atlântico Avanti', 'Aprendi a usar Docker, Terraform e Ansible.'],
         ['Bolsa Futuro Digital, Softex Pernambuco', 'Formação em desenvolvimento backend com Python, em 2025.'],
         ['Automação de dados financeiros', 'Projeto em Python que coleta dados de ações e gera relatórios com gráficos e exportação para Excel.', 'https://github.com/rapharossepro/finance_data_automation', 'Ver o código no GitHub'],
-        ['SIDIAX', 'Sistema em desenvolvimento, com Python, inteligência artificial e AWS, para ajudar na busca de pessoas desaparecidas.', 'portfolio.html#projetos', 'Ver no portfólio']],
+        ['SIDIAX', 'Assistente de foco nos estudos, pensado para pessoas com TDAH. Usa Python e visão computacional para perceber distração e cansaço pela webcam.', 'portfolio.html#projetos', 'Ver no portfólio']],
       historia: 'Regra número um: se você fez a mesma coisa três vezes na mão, automatize. Regra número dois: nunca faça deploy na sexta. O inimigo desta fase não leu a regra dois.',
       fatos: ['A nuvem me apresentou à cultura DevOps: automatizar o que se repete.', 'No bootcamp da Escola Atlântico Avanti, aprendi Docker, Terraform e Ansible.', 'Na Softex Pernambuco, estudei desenvolvimento backend com Python.'],
       chefes: [['Bug em Produção', 'planador', 85, '#e8e2d0', ['laser', 'circular', 'misseis']], ['Deploy de Sexta', 'quadrimotor', 100, '#8a4fc4', ['laser', 'investida', 'varrer', 'perseguir']],
